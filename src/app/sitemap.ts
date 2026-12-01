@@ -23,6 +23,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${base}/schedule-call`,
+      lastModified: SITE_LAST_MODIFIED,
+      priority: 0.9,
+    },
+    {
+      url: `${base}/submit-review`,
+      lastModified: SITE_LAST_MODIFIED,
+      priority: 0.5,
+    },
+    {
       url: `${base}/privacy-policy`,
       lastModified: SITE_LAST_MODIFIED,
       priority: 0.3,

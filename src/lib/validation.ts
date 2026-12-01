@@ -32,6 +32,28 @@ export const serviceOptions = [
   "SEO & Digital Growth Services",
 ] as const;
 
+export const callTopics = [
+  "15-Min Quick Intro & Feasibility",
+  "30-Min Project Scope & Architecture",
+  "45-Min Existing Codebase / Product Audit",
+] as const;
+
+export const callFormats = [
+  "Google Meet",
+  "Zoom Video",
+  "WhatsApp Call",
+  "Phone Call",
+] as const;
+
+export const callTimeSlots = [
+  "10:00 AM",
+  "11:30 AM",
+  "02:00 PM",
+  "04:00 PM",
+  "06:00 PM",
+  "07:30 PM",
+] as const;
+
 export const contactEnquirySchema = z.object({
   fullName: z
     .string()
@@ -121,8 +143,79 @@ export const projectWizardSchema = z.object({
 
 export type ProjectWizardInput = z.infer<typeof projectWizardSchema>;
 
+export const scheduleCallSchema = z.object({
+  fullName: z
+    .string()
+    .trim()
+    .min(2, "Please enter your full name.")
+    .max(100),
+  email: z
+    .string()
+    .trim()
+    .email("Please enter a valid email address.")
+    .max(150),
+  phone: z.string().trim().max(30).optional().or(z.literal("")),
+  company: z.string().trim().max(100).optional().or(z.literal("")),
+  callTopic: z.string().trim().min(1, "Please select a call topic."),
+  callFormat: z.string().trim().min(1, "Please select a meeting format."),
+  preferredDate: z
+    .string()
+    .trim()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Please pick a valid date."),
+  preferredTimeSlot: z
+    .string()
+    .trim()
+    .min(1, "Please select a preferred time slot."),
+  timezone: z.string().trim().min(1, "Timezone is required.").max(80),
+  agendaNotes: z.string().trim().max(1500).optional().or(z.literal("")),
+  websiteUrl: z.string().max(0).optional().or(z.literal("")),
+  startedAt: z.number().optional(),
+});
+
+export type ScheduleCallInput = z.infer<typeof scheduleCallSchema>;
+
+export const clientReviewSchema = z.object({
+  clientName: z
+    .string()
+    .trim()
+    .min(2, "Please enter your name.")
+    .max(100),
+  roleOrTitle: z.string().trim().max(100).optional().or(z.literal("")),
+  company: z
+    .string()
+    .trim()
+    .min(2, "Please enter your company or project organization.")
+    .max(120),
+  projectName: z
+    .string()
+    .trim()
+    .min(2, "Please enter the project name.")
+    .max(140),
+  projectType: z
+    .string()
+    .trim()
+    .min(1, "Please select the type of engagement."),
+  rating: z
+    .number()
+    .int()
+    .min(1, "Rating must be between 1 and 5.")
+    .max(5, "Rating must be between 1 and 5."),
+  feedback: z
+    .string()
+    .trim()
+    .min(25, "Please share at least 25 characters of feedback.")
+    .max(2000),
+  consentToPublish: z.boolean(),
+  websiteUrl: z.string().max(0).optional().or(z.literal("")),
+  startedAt: z.number().optional(),
+});
+
+export type ClientReviewInput = z.infer<typeof clientReviewSchema>;
+
 export function sanitizePlainText(value: string): string {
-  return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim();
+  return value
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+    .trim();
 }
 
 export function escapeHtml(value: string): string {

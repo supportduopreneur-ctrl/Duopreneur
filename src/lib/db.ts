@@ -2,7 +2,12 @@ import { randomUUID } from "node:crypto";
 import { appendFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { Pool } from "pg";
-import type { ContactEnquiryInput, ProjectWizardInput } from "@/lib/validation";
+import type {
+  ClientReviewInput,
+  ContactEnquiryInput,
+  ProjectWizardInput,
+  ScheduleCallInput,
+} from "@/lib/validation";
 
 let pgPool: Pool | null = null;
 
@@ -29,12 +34,12 @@ export interface PersistenceResult {
 }
 
 async function saveLocalRecord(
-  kind: "contact" | "project",
+  kind: "contact" | "project" | "call-booking" | "client-review",
   record: Record<string, unknown>
 ): Promise<void> {
   const dir = path.join(process.cwd(), "data");
   await mkdir(dir, { recursive: true });
-  const filePath = path.join(dir, `${kind}-enquiries.local.jsonl`);
+  const filePath = path.join(dir, `${kind}.local.jsonl`);
   await appendFile(filePath, `${JSON.stringify(record)}\n`, "utf8");
 }
 
@@ -112,12 +117,7 @@ export async function saveContactEnquiry(
     return { id, adapter: "supabase" };
   }
 
-  await saveLocalRecord("contact", {
-    id,
-    ...data,
-    sourceIp,
-    createdAt,
-  });
+  await saveLocalRecord("contact", { id, ...data, sourceIp, createdAt });
   return { id, adapter: "local-dev-store" };
 }
 
@@ -177,9 +177,120 @@ export async function saveProjectEnquiry(
     return { id, adapter: "supabase" };
   }
 
-  await saveLocalRecord("project", {
+  await saveLocalRecord("project", { id, ...data, sourceIp, createdAt });
+  return { id, adapter: "local-dev-store" };
+}
+
+export async function saveCallBooking(
+  data: ScheduleCallInput,
+  sourceIp: string
+): Promise<PersistenceResult> {
+  const id = randomUUID();
+  const createdAt = new Date().toISOString();
+
+  const pool = getPgPool();
+  if (pool) {
+    await pool.query(
+      `INSERT INTO call_bookings
+        (id, full_name, email, phone, company, call_topic, call_format, preferred_date, preferred_time_slot, timezone, agenda_notes, source_ip, created_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)`,
+      [
+        id,
+        data.fullName,
+        data.email,
+        data.phone || null,
+        data.company || null,
+        data.callTopic,
+        data.callFormat,
+        data.preferredDate,
+        data.preferredTimeSlot,
+        data.timezone,
+        data.agendaNotes || null,
+        sourceIp,
+        createdAt,
+      ]
+    );
+    return { id, adapter: "postgres" };
+  }
+
+  const supabaseSaved = await insertSupabase("call_bookings", {
+    id,
+    full_name: data.fullName,
+    email: data.email,
+    phone: data.phone || null,
+    company: data.company || null,
+    call_topic: data.callTopic,
+    call_format: data.callFormat,
+    preferred_date: data.preferredDate,
+    preferred_time_slot: data.preferredTimeSlot,
+    timezone: data.timezone,
+    agenda_notes: data.agendaNotes || null,
+    source_ip: sourceIp,
+    created_at: createdAt,
+  });
+
+  if (supabaseSaved) {
+    return { id, adapter: "supabase" };
+  }
+
+  await saveLocalRecord("call-booking", { id, ...data, sourceIp, createdAt });
+  return { id, adapter: "local-dev-store" };
+}
+
+export async function saveClientReview(
+  data: ClientReviewInput,
+  sourceIp: string
+): Promise<PersistenceResult> {
+  const id = randomUUID();
+  const createdAt = new Date().toISOString();
+
+  const pool = getPgPool();
+  if (pool) {
+    await pool.query(
+      `INSERT INTO client_reviews
+        (id, client_name, role_or_title, company, project_name, project_type, rating, feedback, consent_to_publish, verified, source_ip, created_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
+      [
+        id,
+        data.clientName,
+        data.roleOrTitle || null,
+        data.company,
+        data.projectName,
+        data.projectType,
+        data.rating,
+        data.feedback,
+        data.consentToPublish,
+        false,
+        sourceIp,
+        createdAt,
+      ]
+    );
+    return { id, adapter: "postgres" };
+  }
+
+  const supabaseSaved = await insertSupabase("client_reviews", {
+    id,
+    client_name: data.clientName,
+    role_or_title: data.roleOrTitle || null,
+    company: data.company,
+    project_name: data.projectName,
+    project_type: data.projectType,
+    rating: data.rating,
+    feedback: data.feedback,
+    consent_to_publish: data.consentToPublish,
+    verified: false,
+    source_ip: sourceIp,
+    created_at: createdAt,
+  });
+
+  if (supabaseSaved) {
+    return { id, adapter: "supabase" };
+  }
+
+  await saveLocalRecord("client-review", {
     id,
     ...data,
+    verified: false,
     sourceIp,
     createdAt,
   });

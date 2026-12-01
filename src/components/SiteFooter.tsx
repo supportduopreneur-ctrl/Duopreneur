@@ -106,6 +106,16 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/schedule-call" className="text-white/80 hover:text-lime">
+                  Schedule a Call
+                </Link>
+              </li>
+              <li>
+                <Link href="/submit-review" className="text-white/80 hover:text-lime">
+                  Submit Review
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="text-white/80 hover:text-lime">
                   Contact
                 </Link>

@@ -235,6 +235,7 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
+              prefetch={true}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(
                 "px-3.5 py-2 text-sm font-medium transition-colors",
@@ -248,9 +249,17 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <Link
+            href="/schedule-call"
+            prefetch={true}
+            className="hidden items-center gap-1.5 border border-white/20 px-3.5 py-2.5 text-xs font-semibold text-white transition-colors hover:border-lime hover:text-lime xl:inline-flex"
+          >
+            <span>Book a Call</span>
+          </Link>
           <Link
             href="/start-a-project"
+            prefetch={true}
             className="hidden items-center gap-2 border border-lime bg-lime px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-white hover:border-white sm:inline-flex"
           >
             <span>Start a Project</span>
@@ -380,6 +389,12 @@ export function SiteHeader() {
               >
                 <span>Start a Project</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/schedule-call"
+                className="flex w-full items-center justify-center gap-2 border border-white/20 px-5 py-3.5 text-base font-semibold text-white"
+              >
+                <span>Schedule a Call</span>
               </Link>
               <p className="text-center font-mono text-xs text-muted">
                 {brandConfig.contact.responseWindow} response window
