@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function StartAProjectPage() {
   return (
     <>
-      <section className="relative bg-ink pb-14 pt-16 text-white sm:pb-16 sm:pt-20">
+      <section className="relative border-b border-white/10 bg-ink pb-14 pt-16 text-white sm:pb-16 sm:pt-20">
         <div className="bg-grid-dark absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-lime">
@@ -29,11 +29,11 @@ export default function StartAProjectPage() {
         </div>
       </section>
 
-      <section className="surface-light bg-paper py-14 text-ink-text sm:py-20">
+      <section className="bg-ink py-14 text-white sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Suspense
             fallback={
-              <div className="border border-ink/12 bg-white p-10 text-sm text-muted-dark">
+              <div className="border border-white/10 bg-ink-surface p-10 text-sm text-muted">
                 Loading project planner...
               </div>
             }

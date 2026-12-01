@@ -153,16 +153,16 @@ export function ContactForm() {
       onSubmit={handleSubmit}
       noValidate
       aria-labelledby="contact-form-heading"
-      className="border border-ink/12 bg-white p-6 sm:p-8"
+      className="border border-white/10 bg-ink-surface p-6 text-white sm:p-8"
     >
-      <div className="border-b border-ink/10 pb-5">
+      <div className="border-b border-white/10 pb-5">
         <h2
           id="contact-form-heading"
-          className="font-display text-2xl font-bold text-ink-text"
+          className="font-display text-2xl font-bold text-white"
         >
           Send a Project Enquiry
         </h2>
-        <p className="mt-1 text-sm text-muted-dark">
+        <p className="mt-1 text-sm text-muted">
           Fields marked with <span aria-hidden="true">*</span> are required.
         </p>
       </div>
@@ -185,17 +185,17 @@ export function ContactForm() {
         <div
           role="status"
           aria-live="polite"
-          className="mt-6 flex items-start gap-3 border border-blue/30 bg-blue/5 p-4 text-sm text-ink-text"
+          className="mt-6 flex items-start gap-3 border border-lime/40 bg-lime/10 p-4 text-sm text-white"
         >
           <CheckCircle2
-            className="mt-0.5 h-5 w-5 shrink-0 text-blue"
+            className="mt-0.5 h-5 w-5 shrink-0 text-lime"
             aria-hidden="true"
           />
           <div>
             <p className="font-semibold">Enquiry Submitted Successfully</p>
-            <p className="mt-1 text-muted-dark">{serverMessage}</p>
+            <p className="mt-1 text-white/85">{serverMessage}</p>
             {referenceId && (
-              <p className="mt-1 font-mono text-xs text-blue">
+              <p className="mt-1 font-mono text-xs text-lime">
                 Reference ID: {referenceId}
               </p>
             )}
@@ -206,7 +206,7 @@ export function ContactForm() {
       {status === "error" && serverMessage && (
         <div
           role="alert"
-          className="mt-6 flex items-start gap-3 border border-red-600/30 bg-red-50 p-4 text-sm text-red-900"
+          className="mt-6 flex items-start gap-3 border border-red-400/40 bg-red-950/50 p-4 text-sm text-red-200"
         >
           <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
           <p>{serverMessage}</p>
@@ -214,11 +214,10 @@ export function ContactForm() {
       )}
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
-        {/* Full Name */}
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="contact-fullName"
-            className="text-sm font-semibold text-ink-text"
+            className="text-sm font-semibold text-white"
           >
             Full Name <span aria-hidden="true">*</span>
           </label>
@@ -237,27 +236,26 @@ export function ContactForm() {
               fieldErrors.fullName ? "contact-fullName-err" : undefined
             }
             className={cn(
-              "field-control border px-3.5 text-ink-text",
+              "field-control border px-3.5 text-white placeholder:text-muted",
               fieldErrors.fullName
-                ? "border-red-600 bg-red-50/40"
-                : "border-ink/25 bg-paper/40"
+                ? "border-red-400 bg-red-950/30"
+                : "border-white/20 bg-ink"
             )}
           />
           {fieldErrors.fullName && (
             <span
               id="contact-fullName-err"
-              className="text-xs font-medium text-red-700"
+              className="text-xs font-medium text-red-300"
             >
               {fieldErrors.fullName}
             </span>
           )}
         </div>
 
-        {/* Email */}
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="contact-email"
-            className="text-sm font-semibold text-ink-text"
+            className="text-sm font-semibold text-white"
           >
             Email Address <span aria-hidden="true">*</span>
           </label>
@@ -279,29 +277,28 @@ export function ContactForm() {
               fieldErrors.email ? "contact-email-err" : undefined
             }
             className={cn(
-              "field-control border px-3.5 text-ink-text",
+              "field-control border px-3.5 text-white placeholder:text-muted",
               fieldErrors.email
-                ? "border-red-600 bg-red-50/40"
-                : "border-ink/25 bg-paper/40"
+                ? "border-red-400 bg-red-950/30"
+                : "border-white/20 bg-ink"
             )}
           />
           {fieldErrors.email && (
             <span
               id="contact-email-err"
-              className="text-xs font-medium text-red-700"
+              className="text-xs font-medium text-red-300"
             >
               {fieldErrors.email}
             </span>
           )}
         </div>
 
-        {/* Phone (Optional) */}
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="contact-phone"
-            className="text-sm font-semibold text-ink-text"
+            className="text-sm font-semibold text-white"
           >
-            Phone Number <span className="font-normal text-muted-dark">(optional)</span>
+            Phone Number <span className="font-normal text-muted">(optional)</span>
           </label>
           <input
             id="contact-phone"
@@ -313,17 +310,16 @@ export function ContactForm() {
             value={values.phone ?? ""}
             onChange={(e) => handleChange("phone", e.target.value)}
             onBlur={() => handleBlur("phone")}
-            className="field-control border border-ink/25 bg-paper/40 px-3.5 text-ink-text"
+            className="field-control border border-white/20 bg-ink px-3.5 text-white"
           />
         </div>
 
-        {/* Company (Optional) */}
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="contact-company"
-            className="text-sm font-semibold text-ink-text"
+            className="text-sm font-semibold text-white"
           >
-            Company Name <span className="font-normal text-muted-dark">(optional)</span>
+            Company Name <span className="font-normal text-muted">(optional)</span>
           </label>
           <input
             id="contact-company"
@@ -334,15 +330,14 @@ export function ContactForm() {
             value={values.company ?? ""}
             onChange={(e) => handleChange("company", e.target.value)}
             onBlur={() => handleBlur("company")}
-            className="field-control border border-ink/25 bg-paper/40 px-3.5 text-ink-text"
+            className="field-control border border-white/20 bg-ink px-3.5 text-white"
           />
         </div>
 
-        {/* Service Required */}
         <div className="flex flex-col gap-1.5 sm:col-span-2">
           <label
             htmlFor="contact-serviceRequired"
-            className="text-sm font-semibold text-ink-text"
+            className="text-sm font-semibold text-white"
           >
             Service Required <span aria-hidden="true">*</span>
           </label>
@@ -360,10 +355,10 @@ export function ContactForm() {
                 : undefined
             }
             className={cn(
-              "field-control border px-3.5 text-ink-text",
+              "field-control border px-3.5 text-white",
               fieldErrors.serviceRequired
-                ? "border-red-600 bg-red-50/40"
-                : "border-ink/25 bg-paper/40"
+                ? "border-red-400 bg-red-950/30"
+                : "border-white/20 bg-ink"
             )}
           >
             <option value="">Select a service...</option>
@@ -376,18 +371,17 @@ export function ContactForm() {
           {fieldErrors.serviceRequired && (
             <span
               id="contact-serviceRequired-err"
-              className="text-xs font-medium text-red-700"
+              className="text-xs font-medium text-red-300"
             >
               {fieldErrors.serviceRequired}
             </span>
           )}
         </div>
 
-        {/* Estimated Budget */}
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="contact-estimatedBudget"
-            className="text-sm font-semibold text-ink-text"
+            className="text-sm font-semibold text-white"
           >
             Estimated Budget <span aria-hidden="true">*</span>
           </label>
@@ -405,10 +399,10 @@ export function ContactForm() {
                 : undefined
             }
             className={cn(
-              "field-control border px-3.5 text-ink-text",
+              "field-control border px-3.5 text-white",
               fieldErrors.estimatedBudget
-                ? "border-red-600 bg-red-50/40"
-                : "border-ink/25 bg-paper/40"
+                ? "border-red-400 bg-red-950/30"
+                : "border-white/20 bg-ink"
             )}
           >
             <option value="">Select budget range...</option>
@@ -421,18 +415,17 @@ export function ContactForm() {
           {fieldErrors.estimatedBudget && (
             <span
               id="contact-estimatedBudget-err"
-              className="text-xs font-medium text-red-700"
+              className="text-xs font-medium text-red-300"
             >
               {fieldErrors.estimatedBudget}
             </span>
           )}
         </div>
 
-        {/* Project Timeline */}
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="contact-projectTimeline"
-            className="text-sm font-semibold text-ink-text"
+            className="text-sm font-semibold text-white"
           >
             Project Timeline <span aria-hidden="true">*</span>
           </label>
@@ -450,10 +443,10 @@ export function ContactForm() {
                 : undefined
             }
             className={cn(
-              "field-control border px-3.5 text-ink-text",
+              "field-control border px-3.5 text-white",
               fieldErrors.projectTimeline
-                ? "border-red-600 bg-red-50/40"
-                : "border-ink/25 bg-paper/40"
+                ? "border-red-400 bg-red-950/30"
+                : "border-white/20 bg-ink"
             )}
           >
             <option value="">Select target timeline...</option>
@@ -466,25 +459,21 @@ export function ContactForm() {
           {fieldErrors.projectTimeline && (
             <span
               id="contact-projectTimeline-err"
-              className="text-xs font-medium text-red-700"
+              className="text-xs font-medium text-red-300"
             >
               {fieldErrors.projectTimeline}
             </span>
           )}
         </div>
 
-        {/* Project Description */}
         <div className="flex flex-col gap-1.5 sm:col-span-2">
           <label
             htmlFor="contact-projectDescription"
-            className="text-sm font-semibold text-ink-text"
+            className="text-sm font-semibold text-white"
           >
             Project Description <span aria-hidden="true">*</span>
           </label>
-          <span
-            id="contact-desc-hint"
-            className="text-xs text-muted-dark"
-          >
+          <span id="contact-desc-hint" className="text-xs text-muted">
             Share your core objectives, target users, and any key integrations
             (minimum 20 characters).
           </span>
@@ -503,16 +492,16 @@ export function ContactForm() {
                 : "contact-desc-hint"
             }
             className={cn(
-              "field-control min-h-[140px] border p-3.5 text-ink-text",
+              "field-control min-h-[140px] border p-3.5 text-white",
               fieldErrors.projectDescription && touched.projectDescription
-                ? "border-red-600 bg-red-50/40"
-                : "border-ink/25 bg-paper/40"
+                ? "border-red-400 bg-red-950/30"
+                : "border-white/20 bg-ink"
             )}
           />
           {fieldErrors.projectDescription && (
             <span
               id="contact-projectDescription-err"
-              className="text-xs font-medium text-red-700"
+              className="text-xs font-medium text-red-300"
             >
               {fieldErrors.projectDescription}
             </span>
@@ -520,14 +509,14 @@ export function ContactForm() {
         </div>
       </div>
 
-      <div className="mt-7 flex flex-col gap-3 border-t border-ink/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="font-mono text-xs text-muted-dark">
+      <div className="mt-7 flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <p className="font-mono text-xs text-muted">
           Protected with server validation &amp; rate limiting.
         </p>
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex min-h-12 items-center justify-center gap-2 bg-ink px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-12 items-center justify-center gap-2 bg-lime px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
         >
           {status === "submitting" ? (
             <>

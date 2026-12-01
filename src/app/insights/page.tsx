@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function InsightsPage() {
   return (
     <>
-      <section className="relative bg-ink pb-16 pt-16 text-white sm:pb-20 sm:pt-20">
+      <section className="relative border-b border-white/10 bg-ink pb-16 pt-16 text-white sm:pb-20 sm:pt-20">
         <div className="bg-grid-dark absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-lime">
@@ -28,7 +28,7 @@ export default function InsightsPage() {
         </div>
       </section>
 
-      <section className="surface-light bg-paper py-16 text-ink-text sm:py-20">
+      <section className="bg-ink py-16 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <InsightsBrowser />
         </div>

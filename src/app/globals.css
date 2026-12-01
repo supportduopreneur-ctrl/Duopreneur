@@ -2,31 +2,22 @@
 
 :root {
   --bg-ink: #101820;
-  --bg-ink-surface: #16202b;
+  --bg-ink-surface: #151f2b;
   --bg-ink-elevated: #1c2836;
-  --bg-paper: #f5f4ef;
-  --bg-paper-surface: #eceae2;
   --accent-lime: #c7f36b;
   --accent-blue: #5b6cff;
   --text-on-dark: #ffffff;
-  --text-on-light: #1b242b;
   --text-muted: #9ba5ac;
-  --text-muted-light: #4e5a65;
-  --border-dark: rgba(255, 255, 255, 0.12);
-  --border-light: rgba(27, 36, 43, 0.12);
+  --border-dark: rgba(255, 255, 255, 0.11);
 }
 
 @theme inline {
   --color-ink: var(--bg-ink);
   --color-ink-surface: var(--bg-ink-surface);
   --color-ink-elevated: var(--bg-ink-elevated);
-  --color-paper: var(--bg-paper);
-  --color-paper-surface: var(--bg-paper-surface);
   --color-lime: var(--accent-lime);
   --color-blue: var(--accent-blue);
-  --color-ink-text: var(--text-on-light);
   --color-muted: var(--text-muted);
-  --color-muted-dark: var(--text-muted-light);
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
@@ -34,7 +25,7 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark light;
+  color-scheme: dark;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -51,29 +42,17 @@ body {
   overflow-x: hidden;
 }
 
-/* Architectural hairline grids */
+/* Architectural hairline grid */
 .bg-grid-dark {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
-.bg-grid-light {
-  background-image:
-    linear-gradient(to right, rgba(16, 24, 32, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 24, 32, 0.055) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-/* High-contrast focus rings across light and dark surfaces */
+/* High-contrast focus rings */
 :where(a[href], button, summary, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--accent-lime);
-  outline-offset: 3px;
-}
-
-.surface-light :where(a[href], button, summary, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--accent-blue);
   outline-offset: 3px;
 }
 
@@ -90,7 +69,7 @@ body {
   white-space: nowrap !important;
 }
 
-/* Modern native <details> accordion animation */
+/* Native <details> accordion animation */
 details.faq-item::details-content {
   interpolate-size: allow-keywords;
   overflow: clip;

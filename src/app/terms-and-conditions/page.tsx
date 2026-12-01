@@ -10,33 +10,33 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <section className="surface-light bg-paper py-16 text-ink-text sm:py-20">
+    <section className="bg-ink py-16 text-white sm:py-20">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-blue">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-lime">
           Legal Documentation
         </p>
-        <h1 className="mt-3 font-display text-4xl font-bold text-ink-text">
+        <h1 className="mt-3 font-display text-4xl font-bold text-white">
           Terms &amp; Conditions
         </h1>
-        <p className="mt-2 font-mono text-xs text-muted-dark">
+        <p className="mt-2 font-mono text-xs text-muted">
           Applicable to {brandConfig.legalName}
         </p>
 
-        <div className="mt-8 space-y-8 border border-ink/12 bg-white p-7 text-sm leading-relaxed text-muted-dark sm:p-10">
+        <div className="mt-8 space-y-8 border border-white/10 bg-ink-surface p-7 text-sm leading-relaxed text-muted sm:p-10">
           <section>
-            <h2 className="font-display text-xl font-bold text-ink-text">
+            <h2 className="font-display text-xl font-bold text-white">
               1. Informational Website Scope
             </h2>
             <p className="mt-2">
               Content published on this website—including service descriptions,
-              technical insights, and clearly labeled sample case studies—is
-              provided for informational purposes and does not constitute a
-              binding offer or statement of work.
+              technical insights, timeline estimators, and clearly labeled
+              sample case studies—is provided for informational purposes and does
+              not constitute a binding offer or statement of work.
             </p>
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-ink-text">
+            <h2 className="font-display text-xl font-bold text-white">
               2. Project Engagements &amp; Agreements
             </h2>
             <p className="mt-2">
@@ -48,7 +48,7 @@ export default function TermsPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-ink-text">
+            <h2 className="font-display text-xl font-bold text-white">
               3. Acceptable Use
             </h2>
             <p className="mt-2">
@@ -59,12 +59,12 @@ export default function TermsPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-ink-text">
+            <h2 className="font-display text-xl font-bold text-white">
               4. Contact
             </h2>
             <p className="mt-2">
               Questions regarding these terms may be submitted via our{" "}
-              <Link href="/contact" className="text-blue underline">
+              <Link href="/contact" className="text-lime underline">
                 Contact page
               </Link>
               .

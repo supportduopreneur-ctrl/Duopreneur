@@ -5,32 +5,32 @@ import { FinalCtaSection } from "@/components/FinalCtaSection";
 
 export const metadata: Metadata = {
   title: "Our Work & Case Studies",
-  description: `Browse ${brandConfig.name}'s sample engineering case studies and reference architectures across web applications, e-commerce, SaaS, and AI.`,
+  description: `Browse ${brandConfig.name}'s sample engineering case studies, interactive project walkthroughs, and reference architectures.`,
   alternates: { canonical: "/work" },
 };
 
 export default function WorkPage() {
   return (
     <>
-      <section className="relative bg-ink pb-16 pt-16 text-white sm:pb-20 sm:pt-20">
+      <section className="relative border-b border-white/10 bg-ink pb-16 pt-16 text-white sm:pb-20 sm:pt-20">
         <div className="bg-grid-dark absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-lime">
-            Portfolio &amp; Reference Architecture
+            Portfolio &amp; Walkthroughs
           </p>
           <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            Selected Architectures &amp; Sample Case Studies
+            Selected Architectures &amp; Interactive Project Walkthroughs
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-            Each entry below is an explicitly labeled sample case study
-            demonstrating our problem-solving process, technology selection, and
-            system structure. Verified client launches replace demo items as
-            engagements conclude.
+            Play step-by-step interactive walkthroughs or review each sample
+            case study&rsquo;s architecture and technology choices. Verified
+            client launches and screen recordings replace demo items as projects
+            ship.
           </p>
         </div>
       </section>
 
-      <section className="surface-light bg-paper py-16 text-ink-text sm:py-20">
+      <section className="bg-ink py-16 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <PortfolioBrowser />
         </div>

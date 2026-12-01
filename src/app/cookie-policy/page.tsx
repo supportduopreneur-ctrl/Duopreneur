@@ -9,45 +9,45 @@ export const metadata: Metadata = {
 
 export default function CookiePolicyPage() {
   return (
-    <section className="surface-light bg-paper py-16 text-ink-text sm:py-20">
+    <section className="bg-ink py-16 text-white sm:py-20">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-blue">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-lime">
           Legal Documentation
         </p>
-        <h1 className="mt-3 font-display text-4xl font-bold text-ink-text">
+        <h1 className="mt-3 font-display text-4xl font-bold text-white">
           Cookie Policy
         </h1>
-        <p className="mt-2 font-mono text-xs text-muted-dark">
+        <p className="mt-2 font-mono text-xs text-muted">
           Applicable to {brandConfig.legalName}
         </p>
 
-        <div className="mt-8 space-y-8 border border-ink/12 bg-white p-7 text-sm leading-relaxed text-muted-dark sm:p-10">
+        <div className="mt-8 space-y-8 border border-white/10 bg-ink-surface p-7 text-sm leading-relaxed text-muted sm:p-10">
           <section>
-            <h2 className="font-display text-xl font-bold text-ink-text">
+            <h2 className="font-display text-xl font-bold text-white">
               1. Essential Storage
             </h2>
             <p className="mt-2">
               We store your analytics consent choice locally in your browser (
-              <code>localStorage</code>) so we remember whether you accepted or
-              declined optional measurement scripts.
+              <code className="text-white/90">localStorage</code>) so we remember
+              whether you accepted or declined optional measurement scripts.
             </p>
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-ink-text">
+            <h2 className="font-display text-xl font-bold text-white">
               2. Optional Analytics Cookies
             </h2>
             <p className="mt-2">
               When Google Analytics 4 is configured via{" "}
-              <code>NEXT_PUBLIC_GA_ID</code>, analytics cookies are activated
-              only after you explicitly select &ldquo;Accept&rdquo; in the
-              consent prompt. Declining keeps analytics disabled across page
-              views.
+              <code className="text-white/90">NEXT_PUBLIC_GA_ID</code>,
+              analytics cookies are activated only after you explicitly select
+              &ldquo;Accept&rdquo; in the consent prompt. Declining keeps
+              analytics disabled across page views.
             </p>
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-ink-text">
+            <h2 className="font-display text-xl font-bold text-white">
               3. Managing Preferences
             </h2>
             <p className="mt-2">

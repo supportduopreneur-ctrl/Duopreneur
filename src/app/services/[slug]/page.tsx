@@ -97,7 +97,7 @@ export default async function ServiceDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <section className="relative bg-ink pb-16 pt-14 text-white sm:pb-20 sm:pt-16">
+      <section className="relative border-b border-white/10 bg-ink pb-16 pt-14 text-white sm:pb-20 sm:pt-16">
         <div className="bg-grid-dark absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
@@ -140,34 +140,33 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
-      <section className="surface-light bg-paper py-16 text-ink-text sm:py-20">
+      <section className="bg-ink py-16 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
-            {/* Overview & Business Benefits */}
             <div className="space-y-10 lg:col-span-7">
               <div>
-                <h2 className="font-display text-2xl font-bold text-ink-text">
+                <h2 className="font-display text-2xl font-bold text-white">
                   How We Approach {service.shortTitle}
                 </h2>
-                <div className="mt-4 space-y-4 text-base leading-relaxed text-muted-dark">
+                <div className="mt-4 space-y-4 text-base leading-relaxed text-muted">
                   {service.detailedExplanation.map((paragraph, idx) => (
                     <p key={idx}>{paragraph}</p>
                   ))}
                 </div>
               </div>
 
-              <div className="border border-ink/12 bg-white p-6 sm:p-8">
-                <h2 className="font-display text-xl font-bold text-ink-text">
+              <div className="border border-white/10 bg-ink-surface p-6 sm:p-8">
+                <h2 className="font-display text-xl font-bold text-white">
                   Business Benefits
                 </h2>
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                   {service.businessBenefits.map((benefit) => (
                     <li
                       key={benefit}
-                      className="flex items-start gap-2.5 text-sm text-ink-text"
+                      className="flex items-start gap-2.5 text-sm text-white/90"
                     >
                       <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-blue"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-lime"
                         aria-hidden="true"
                       />
                       <span>{benefit}</span>
@@ -177,14 +176,14 @@ export default async function ServiceDetailPage({
               </div>
 
               <div>
-                <h2 className="font-display text-xl font-bold text-ink-text">
+                <h2 className="font-display text-xl font-bold text-white">
                   Typical Use Cases
                 </h2>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   {service.useCases.map((useCase) => (
                     <div
                       key={useCase}
-                      className="border border-ink/12 bg-white px-4 py-3 text-sm font-medium text-ink-text"
+                      className="border border-white/10 bg-ink-surface px-4 py-3 text-sm font-medium text-white/90"
                     >
                       {useCase}
                     </div>
@@ -193,20 +192,19 @@ export default async function ServiceDetailPage({
               </div>
             </div>
 
-            {/* Capabilities & Tech Sidebar */}
             <aside className="space-y-6 lg:col-span-5">
-              <div className="border border-ink/12 bg-white p-6">
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-blue">
+              <div className="border border-white/10 bg-ink-surface p-6">
+                <p className="font-mono text-xs uppercase tracking-[0.16em] text-lime">
                   Core Capabilities
                 </p>
                 <ul className="mt-4 space-y-3">
                   {service.capabilities.map((cap) => (
                     <li
                       key={cap}
-                      className="flex items-start gap-2.5 border-b border-ink/10 pb-3 text-sm text-ink-text last:border-b-0 last:pb-0"
+                      className="flex items-start gap-2.5 border-b border-white/10 pb-3 text-sm text-white/90 last:border-b-0 last:pb-0"
                     >
                       <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-blue"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-lime"
                         aria-hidden="true"
                       />
                       <span>{cap}</span>
@@ -215,15 +213,15 @@ export default async function ServiceDetailPage({
                 </ul>
               </div>
 
-              <div className="border border-ink/12 bg-ink p-6 text-white">
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-lime">
+              <div className="border border-white/10 bg-ink-surface p-6 text-white">
+                <p className="font-mono text-xs uppercase tracking-[0.16em] text-blue">
                   Supported Technologies
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {service.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="border border-white/15 bg-ink-surface px-3 py-1.5 font-mono text-xs text-white"
+                      className="border border-white/15 bg-ink px-3 py-1.5 font-mono text-xs text-white"
                     >
                       {tech}
                     </span>
@@ -232,8 +230,8 @@ export default async function ServiceDetailPage({
               </div>
 
               {relatedProjects.length > 0 && (
-                <div className="border border-ink/12 bg-white p-6">
-                  <p className="font-mono text-xs uppercase tracking-[0.16em] text-blue">
+                <div className="border border-white/10 bg-ink-surface p-6">
+                  <p className="font-mono text-xs uppercase tracking-[0.16em] text-lime">
                     Related Sample Architectures
                   </p>
                   <div className="mt-4 space-y-3">
@@ -241,12 +239,12 @@ export default async function ServiceDetailPage({
                       <Link
                         key={project.slug}
                         href={`/work/${project.slug}`}
-                        className="block border border-ink/10 bg-paper p-4 transition-colors hover:border-blue"
+                        className="block border border-white/10 bg-ink p-4 transition-colors hover:border-lime"
                       >
                         <span className="block font-mono text-[10px] uppercase tracking-wider text-blue">
                           {project.sampleLabel}
                         </span>
-                        <span className="mt-1 block font-display text-base font-bold text-ink-text">
+                        <span className="mt-1 block font-display text-base font-bold text-white">
                           {project.title}
                         </span>
                       </Link>

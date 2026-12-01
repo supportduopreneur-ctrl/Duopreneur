@@ -26,7 +26,7 @@ export function ShareArticleActions({ title, url }: ShareArticleActionsProps) {
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-muted-dark">
+      <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-muted">
         <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
         Share:
       </span>
@@ -34,7 +34,7 @@ export function ShareArticleActions({ title, url }: ShareArticleActionsProps) {
         href={xShareUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="border border-ink/15 bg-white px-3 py-1.5 text-xs font-medium text-ink-text hover:border-ink"
+        className="border border-white/15 bg-ink px-3 py-1.5 text-xs font-medium text-white hover:border-lime hover:text-lime"
       >
         X / Twitter
       </a>
@@ -42,18 +42,18 @@ export function ShareArticleActions({ title, url }: ShareArticleActionsProps) {
         href={linkedInShareUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="border border-ink/15 bg-white px-3 py-1.5 text-xs font-medium text-ink-text hover:border-ink"
+        className="border border-white/15 bg-ink px-3 py-1.5 text-xs font-medium text-white hover:border-lime hover:text-lime"
       >
         LinkedIn
       </a>
       <button
         type="button"
         onClick={handleCopy}
-        className="inline-flex items-center gap-1.5 border border-ink/15 bg-white px-3 py-1.5 text-xs font-medium text-ink-text hover:border-ink"
+        className="inline-flex items-center gap-1.5 border border-white/15 bg-ink px-3 py-1.5 text-xs font-medium text-white hover:border-lime hover:text-lime"
       >
         {copied ? (
           <>
-            <Check className="h-3.5 w-3.5 text-blue" aria-hidden="true" />
+            <Check className="h-3.5 w-3.5 text-lime" aria-hidden="true" />
             <span>Copied</span>
           </>
         ) : (

@@ -41,10 +41,10 @@ export function FinalCtaSection({
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
-                href="/contact"
+                href="/schedule-call"
                 className="inline-flex items-center justify-center gap-2 border border-white/20 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:border-lime hover:text-lime"
               >
-                <span>Send a Quick Enquiry</span>
+                <span>Schedule a Discovery Call</span>
               </Link>
             </div>
           </div>

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { brandConfig } from "@/config/brand";
 import { getProjectBySlug, portfolioProjects } from "@/data/projects";
-import { ProjectVisual } from "@/components/ProjectVisual";
+import { ProjectWalkthroughPlayer } from "@/components/ProjectWalkthroughPlayer";
 import { FinalCtaSection } from "@/components/FinalCtaSection";
 
 export function generateStaticParams() {
@@ -73,7 +73,7 @@ export default async function CaseStudyPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <section className="relative bg-ink pb-16 pt-14 text-white sm:pb-20 sm:pt-16">
+      <section className="relative border-b border-white/10 bg-ink pb-16 pt-14 text-white sm:pb-20 sm:pt-16">
         <div className="bg-grid-dark absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
@@ -113,66 +113,70 @@ export default async function CaseStudyPage({
         </div>
       </section>
 
-      <section className="surface-light bg-paper py-16 text-ink-text sm:py-20">
+      <section className="bg-ink py-16 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="space-y-10 lg:col-span-8">
               <div>
-                <h2 className="font-display text-2xl font-bold text-ink-text">
+                <h2 className="font-display text-2xl font-bold text-white">
+                  Project Walkthrough &amp; Screen Preview
+                </h2>
+                <p className="mt-2 text-sm text-muted">
+                  Press Play or step through each key product workflow below
+                  (supports direct MP4/WebM screen recordings via{" "}
+                  <code>videoUrl</code>).
+                </p>
+                <div className="mt-4">
+                  <ProjectWalkthroughPlayer project={project} />
+                </div>
+              </div>
+
+              <div>
+                <h2 className="font-display text-2xl font-bold text-white">
                   Project Overview
                 </h2>
-                <p className="mt-3 text-base leading-relaxed text-muted-dark">
+                <p className="mt-3 text-base leading-relaxed text-muted">
                   {project.overview}
                 </p>
               </div>
 
               <div className="grid gap-6 md:grid-cols-2">
-                <div className="border border-ink/12 bg-white p-6">
-                  <p className="font-mono text-xs uppercase tracking-wider text-blue">
+                <div className="border border-white/10 bg-ink-surface p-6">
+                  <p className="font-mono text-xs uppercase tracking-wider text-lime">
                     01 / Problem Context
                   </p>
-                  <h3 className="mt-2 font-display text-lg font-bold text-ink-text">
+                  <h3 className="mt-2 font-display text-lg font-bold text-white">
                     Client Challenge
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-dark">
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
                     {project.clientProblem}
                   </p>
                 </div>
 
-                <div className="border border-ink/12 bg-white p-6">
+                <div className="border border-white/10 bg-ink-surface p-6">
                   <p className="font-mono text-xs uppercase tracking-wider text-blue">
                     02 / Architecture
                   </p>
-                  <h3 className="mt-2 font-display text-lg font-bold text-ink-text">
+                  <h3 className="mt-2 font-display text-lg font-bold text-white">
                     Our Solution
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-dark">
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
                     {project.ourSolution}
                   </p>
                 </div>
               </div>
 
               <div>
-                <h2 className="font-display text-2xl font-bold text-ink-text">
-                  Visual Architecture Preview
-                </h2>
-                <p className="mt-2 text-sm text-muted-dark">
-                  Structural UI schematic representing the application layout.
-                </p>
-                <ProjectVisual project={project} className="mt-4 p-8" />
-              </div>
-
-              <div>
-                <h2 className="font-display text-2xl font-bold text-ink-text">
+                <h2 className="font-display text-2xl font-bold text-white">
                   Development Approach
                 </h2>
                 <ol className="mt-4 space-y-3">
                   {project.developmentApproach.map((step, i) => (
                     <li
                       key={step}
-                      className="flex items-start gap-3 border border-ink/12 bg-white p-4 text-sm text-ink-text"
+                      className="flex items-start gap-3 border border-white/10 bg-ink-surface p-4 text-sm text-white/90"
                     >
-                      <span className="font-mono text-xs font-bold text-blue">
+                      <span className="font-mono text-xs font-bold text-lime">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span>{step}</span>
@@ -183,18 +187,18 @@ export default async function CaseStudyPage({
             </div>
 
             <aside className="space-y-6 lg:col-span-4">
-              <div className="border border-ink/12 bg-white p-6">
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-blue">
+              <div className="border border-white/10 bg-ink-surface p-6">
+                <p className="font-mono text-xs uppercase tracking-[0.16em] text-lime">
                   Key Features
                 </p>
                 <ul className="mt-4 space-y-3">
                   {project.keyFeatures.map((feat) => (
                     <li
                       key={feat}
-                      className="flex items-start gap-2.5 text-sm text-ink-text"
+                      className="flex items-start gap-2.5 text-sm text-white/90"
                     >
                       <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-blue"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-lime"
                         aria-hidden="true"
                       />
                       <span>{feat}</span>
@@ -203,13 +207,16 @@ export default async function CaseStudyPage({
                 </ul>
               </div>
 
-              <div className="border border-ink/12 bg-ink p-6 text-white">
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-lime">
+              <div className="border border-white/10 bg-ink-elevated p-6 text-white">
+                <p className="font-mono text-xs uppercase tracking-[0.16em] text-blue">
                   Architecture Highlights
                 </p>
                 <div className="mt-4 space-y-4">
                   {project.architectureHighlights.map((item) => (
-                    <div key={item.label} className="border-t border-white/10 pt-3">
+                    <div
+                      key={item.label}
+                      className="border-t border-white/10 pt-3"
+                    >
                       <p className="font-display text-sm font-bold text-white">
                         {item.label}
                       </p>
@@ -221,15 +228,15 @@ export default async function CaseStudyPage({
                 </div>
               </div>
 
-              <div className="border border-ink/12 bg-white p-6">
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-blue">
+              <div className="border border-white/10 bg-ink-surface p-6">
+                <p className="font-mono text-xs uppercase tracking-[0.16em] text-lime">
                   Sample Scope Outcomes
                 </p>
-                <ul className="mt-4 space-y-2.5 text-sm text-muted-dark">
+                <ul className="mt-4 space-y-2.5 text-sm text-muted">
                   {project.outcomes.map((outcome) => (
                     <li key={outcome} className="flex items-start gap-2">
                       <span
-                        className="mt-2 h-1.5 w-1.5 shrink-0 bg-blue"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 bg-lime"
                         aria-hidden="true"
                       />
                       <span>{outcome}</span>
@@ -240,22 +247,17 @@ export default async function CaseStudyPage({
                 <div className="mt-6 flex flex-col gap-2.5">
                   <Link
                     href="/start-a-project"
-                    className="inline-flex items-center justify-center gap-2 bg-ink px-4 py-3 text-xs font-semibold uppercase tracking-wider text-white hover:bg-blue"
+                    className="inline-flex items-center justify-center gap-2 bg-lime px-4 py-3 text-xs font-semibold uppercase tracking-wider text-ink hover:bg-white"
                   >
                     <span>Build Something Similar</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
-                  {project.liveDemoUrl && (
-                    <a
-                      href={project.liveDemoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 border border-ink/20 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-ink-text hover:border-ink"
-                    >
-                      <span>Open Live Website</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-                  )}
+                  <Link
+                    href="/schedule-call"
+                    className="inline-flex items-center justify-center gap-2 border border-white/20 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white hover:border-lime hover:text-lime"
+                  >
+                    <span>Schedule Discovery Call</span>
+                  </Link>
                 </div>
               </div>
             </aside>
