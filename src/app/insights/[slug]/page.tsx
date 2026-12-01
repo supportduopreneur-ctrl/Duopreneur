@@ -1,0 +1,183 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowUpRight, Clock } from "lucide-react";
+import { brandConfig } from "@/config/brand";
+import { getInsightBySlug, insightsArticles } from "@/data/insights";
+import { formatReadingTime } from "@/lib/utils";
+import { ShareArticleActions } from "@/components/ShareArticleActions";
+import { FinalCtaSection } from "@/components/FinalCtaSection";
+
+export function generateStaticParams() {
+  return insightsArticles.map((article) => ({ slug: article.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const article = getInsightBySlug(slug);
+  if (!article) return { title: "Article Not Found" };
+
+  return {
+    title: article.title,
+    description: article.excerpt,
+    alternates: { canonical: `/insights/${article.slug}` },
+    openGraph: {
+      type: "article",
+      publishedTime: article.publishedAt,
+      title: article.title,
+      description: article.excerpt,
+      url: `${brandConfig.siteUrl}/insights/${article.slug}`,
+    },
+  };
+}
+
+export default async function InsightArticlePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const article = getInsightBySlug(slug);
+  if (!article) notFound();
+
+  const articleUrl = `${brandConfig.siteUrl}/insights/${article.slug}`;
+  const relatedArticles = article.relatedSlugs
+    .map((s) => getInsightBySlug(s))
+    .filter((a): a is NonNullable<typeof a> => Boolean(a));
+
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.excerpt,
+    datePublished: article.publishedAt,
+    author: {
+      "@type": "Organization",
+      name: `${brandConfig.legalName} — ${article.author.name}`,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: brandConfig.legalName,
+      url: brandConfig.siteUrl,
+    },
+    mainEntityOfPage: articleUrl,
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+
+      <article>
+        <header className="relative bg-ink pb-16 pt-14 text-white sm:pb-20 sm:pt-16">
+          <div className="bg-grid-dark absolute inset-0" aria-hidden="true" />
+          <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <Link
+              href="/insights"
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted hover:text-lime"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Back to Insights</span>
+            </Link>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4 text-xs">
+              <span className="border border-lime/40 bg-ink-surface px-3 py-1 font-mono uppercase tracking-wider text-lime">
+                {article.category}
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-mono text-muted">
+                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                {formatReadingTime(article.readingTimeMinutes)}
+              </span>
+              <time
+                dateTime={article.publishedAt}
+                className="font-mono text-muted"
+              >
+                {article.publishedAt}
+              </time>
+            </div>
+
+            <h1 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
+              {article.title}
+            </h1>
+
+            <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">
+              {article.excerpt}
+            </p>
+
+            <div className="mt-8 border-t border-white/10 pt-5 text-sm">
+              <p className="font-semibold text-white">{article.author.name}</p>
+              <p className="text-xs text-muted">{article.author.role}</p>
+            </div>
+          </div>
+        </header>
+
+        <div className="surface-light bg-paper py-16 text-ink-text sm:py-20">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <div className="space-y-10 border border-ink/12 bg-white p-7 sm:p-12">
+              {article.sections.map((section) => (
+                <section key={section.heading}>
+                  <h2 className="font-display text-2xl font-bold text-ink-text">
+                    {section.heading}
+                  </h2>
+                  <div className="mt-4 space-y-4 text-base leading-relaxed text-muted-dark">
+                    {section.paragraphs.map((p, idx) => (
+                      <p key={idx}>{p}</p>
+                    ))}
+                  </div>
+                  {section.bullets && (
+                    <ul className="mt-5 space-y-2.5 border-l-2 border-blue pl-5 text-sm leading-relaxed text-ink-text">
+                      {section.bullets.map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              ))}
+
+              <div className="border-t border-ink/12 pt-6">
+                <ShareArticleActions title={article.title} url={articleUrl} />
+              </div>
+            </div>
+
+            {relatedArticles.length > 0 && (
+              <div className="mt-14">
+                <h2 className="font-display text-2xl font-bold text-ink-text">
+                  Related Articles
+                </h2>
+                <div className="mt-6 grid gap-6 md:grid-cols-2">
+                  {relatedArticles.map((rel) => (
+                    <Link
+                      key={rel.slug}
+                      href={`/insights/${rel.slug}`}
+                      className="group border border-ink/12 bg-white p-6 transition-colors hover:border-blue"
+                    >
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-blue">
+                        {rel.category} &bull;{" "}
+                        {formatReadingTime(rel.readingTimeMinutes)}
+                      </span>
+                      <h3 className="mt-2 font-display text-lg font-bold text-ink-text group-hover:text-blue">
+                        {rel.title}
+                      </h3>
+                      <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-ink-text">
+                        Read Article
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </article>
+
+      <FinalCtaSection />
+    </>
+  );
+}
