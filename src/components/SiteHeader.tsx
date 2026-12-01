@@ -107,8 +107,8 @@ export function SiteHeader() {
       className={cn(
         "sticky top-0 z-50 w-full transition-all duration-200",
         scrolled
-          ? "border-b border-line bg-white/95 shadow-sm backdrop-blur-md"
-          : "border-b border-line/70 bg-white"
+          ? "border-b border-line bg-canvas/85 shadow-warm-sm backdrop-blur-md"
+          : "border-b border-line/60 bg-canvas/70 backdrop-blur-xs"
       )}
     >
       <a
@@ -253,17 +253,17 @@ export function SiteHeader() {
           <Link
             href="/schedule-call"
             prefetch={true}
-            className="hidden items-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 py-2.5 text-xs font-semibold text-slate-ink transition-colors hover:border-emerald-brand hover:text-emerald-brand xl:inline-flex"
+            className="hidden items-center gap-1.5 rounded-full border border-line bg-white px-4 py-2 text-xs font-bold text-slate-ink shadow-warm-sm transition-all hover:border-emerald-brand hover:text-emerald-brand xl:inline-flex"
           >
             <span>Book a Call</span>
           </Link>
           <Link
             href="/start-a-project"
             prefetch={true}
-            className="hidden items-center gap-2 rounded-lg bg-emerald-brand px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-deep sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-slate-ink px-5 py-2.5 text-sm font-bold text-cream shadow-warm-md transition-all hover:bg-[#143A2C] hover:shadow-warm-lg sm:inline-flex"
           >
             <span>Start a Project</span>
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowUpRight className="h-4 w-4 text-lime-accent" aria-hidden="true" />
           </Link>
 
           <button

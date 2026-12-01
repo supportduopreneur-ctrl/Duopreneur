@@ -14,10 +14,12 @@ import {
 import { brandConfig } from "@/config/brand";
 import { homeServices } from "@/data/services";
 import { portfolioProjects } from "@/data/projects";
-import { processSteps, whyChooseUs } from "@/data/process";
+import { whyChooseUs } from "@/data/process";
 import { techStackGroups } from "@/data/tech-stack";
 import { faqsData, testimonialsData } from "@/data/faqs";
-import { InteractiveHeroGlobe } from "@/components/InteractiveHeroGlobe";
+import { HeroLiveShowcase } from "@/components/HeroLiveShowcase";
+import { TechMarquee } from "@/components/TechMarquee";
+import { ProcessStations } from "@/components/ProcessStations";
 import { ProjectWalkthroughPlayer } from "@/components/ProjectWalkthroughPlayer";
 import { ScopeEstimator } from "@/components/ScopeEstimator";
 import { ServiceIcon } from "@/components/ServiceIcon";
@@ -62,24 +64,26 @@ const trustPillars = [
 export default function HomePage() {
   return (
     <>
-      {/* 1. HERO SECTION WITH INTERACTIVE 3D ROTATABLE EARTH */}
-      <section className="relative overflow-hidden border-b border-line bg-canvas bg-hero-glow pb-16 pt-12 text-slate-ink sm:pb-24 sm:pt-16">
+      {/* 1. HERO SECTION */}
+      <section className="hero-ambient-glow relative overflow-hidden border-b border-line bg-canvas pb-16 pt-12 text-slate-ink sm:pb-24 sm:pt-16">
         <div className="bg-grid-light absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-brand/25 bg-elevated px-3.5 py-1.5">
+            <div className="animate-fade-in-up lg:col-span-7">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-line bg-white px-4 py-1.5 shadow-warm-sm">
                 <span
                   className="h-2 w-2 rounded-full bg-emerald-brand"
                   aria-hidden="true"
                 />
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-emerald-deep">
+                <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-slate-ink">
                   {brandConfig.tagline}
                 </span>
               </div>
 
-              <h1 className="mt-6 font-display text-4xl font-bold leading-[1.08] tracking-tight text-slate-ink sm:text-5xl lg:text-6xl">
-                Turning Bold Ideas Into Powerful Digital Experiences.
+              <h1 className="mt-6 font-display text-4xl font-bold leading-[1.06] tracking-tight text-slate-ink sm:text-5xl lg:text-6xl">
+                Turning Bold Ideas Into{" "}
+                <span className="text-emerald-brand">Powerful Digital</span>{" "}
+                Experiences.
               </h1>
 
               <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
@@ -90,14 +94,17 @@ export default function HomePage() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <Link
                   href="/start-a-project"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-brand px-6 py-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-deep"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-ink px-7 py-4 text-sm font-bold text-cream shadow-warm-md transition-all hover:bg-[#143A2C] hover:shadow-warm-lg"
                 >
                   <span>Start a Project</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowUpRight
+                    className="h-4 w-4 text-lime-accent"
+                    aria-hidden="true"
+                  />
                 </Link>
                 <Link
                   href="/schedule-call"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-6 py-4 text-sm font-semibold text-slate-ink shadow-sm transition-colors hover:border-emerald-brand hover:text-emerald-brand"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-line bg-white px-6 py-4 text-sm font-bold text-slate-ink shadow-warm-sm transition-all hover:border-emerald-brand hover:text-emerald-brand"
                 >
                   <Calendar
                     className="h-4 w-4 text-emerald-brand"
@@ -114,43 +121,39 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              <div className="mt-10 grid grid-cols-3 gap-4 border-t border-line pt-6">
-                <div>
-                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-brand">
-                    Full-Stack
-                  </p>
-                  <p className="mt-1 text-xs text-muted">
-                    Web, Mobile &amp; APIs
-                  </p>
-                </div>
-                <div>
-                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-cobalt">
-                    Tailored
-                  </p>
-                  <p className="mt-1 text-xs text-muted">
-                    Zero generic templates
-                  </p>
-                </div>
-                <div>
-                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-ink">
-                    Partnership
-                  </p>
-                  <p className="mt-1 text-xs text-muted">
-                    Discovery to support
-                  </p>
-                </div>
+              <div className="mt-10 flex flex-wrap gap-3 border-t border-line pt-6">
+                {[
+                  "Custom Web & SaaS",
+                  "Mobile Applications",
+                  "UI/UX Design Systems",
+                  "AI-Powered Workflows",
+                ].map((pill) => (
+                  <span
+                    key={pill}
+                    className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-ink shadow-warm-sm"
+                  >
+                    <Check
+                      className="h-3.5 w-3.5 text-emerald-brand"
+                      aria-hidden="true"
+                    />
+                    {pill}
+                  </span>
+                ))}
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <InteractiveHeroGlobe />
+            <div className="lg:col-span-5">
+              <HeroLiveShowcase />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. TRUST / INTRODUCTION */}
-      <section className="border-b border-line bg-surface py-20 text-slate-ink sm:py-24">
+      {/* 2. INFINITE TECH & CAPABILITY MARQUEE */}
+      <TechMarquee />
+
+      {/* 3. TRUST / INTRODUCTION */}
+      <section className="border-b border-line bg-white py-20 text-slate-ink sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
@@ -175,13 +178,12 @@ export default function HomePage() {
                   return (
                     <div
                       key={pillar.title}
-                      className="rounded-xl border border-line bg-white p-5 shadow-xs"
+                      className="rounded-2xl border border-line bg-canvas p-6 shadow-warm-sm transition-all hover:-translate-y-0.5 hover:shadow-warm-md"
                     >
-                      <Icon
-                        className="h-5 w-5 text-emerald-brand"
-                        aria-hidden="true"
-                      />
-                      <h3 className="mt-3 font-display text-base font-bold text-slate-ink">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-emerald-brand shadow-warm-sm">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <h3 className="mt-4 font-display text-base font-bold text-slate-ink">
                         {pillar.title}
                       </h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-muted">
@@ -196,7 +198,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. SERVICES */}
+      {/* 4. SERVICES */}
       <section className="border-b border-line bg-canvas py-20 text-slate-ink sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 border-b border-line pb-8 md:flex-row md:items-end">
@@ -210,7 +212,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-brand hover:underline"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-slate-ink shadow-warm-sm transition-colors hover:border-emerald-brand hover:text-emerald-brand"
             >
               <span>View all 12 capabilities</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -220,13 +222,13 @@ export default function HomePage() {
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {homeServices.map((service, idx) => (
               <Reveal key={service.slug} delay={idx * 0.04}>
-                <article className="group flex h-full flex-col justify-between rounded-xl border border-line bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-brand/50 hover:bg-white hover:shadow-lg">
+                <article className="group flex h-full flex-col justify-between rounded-2xl border border-line bg-white p-6 shadow-warm-sm transition-all duration-200 hover:-translate-y-1 hover:border-emerald-brand/50 hover:shadow-warm-lg">
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-white text-emerald-brand transition-colors group-hover:border-emerald-brand group-hover:bg-emerald-brand group-hover:text-white">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-canvas text-emerald-brand transition-colors group-hover:border-slate-ink group-hover:bg-slate-ink group-hover:text-lime-accent">
                         <ServiceIcon icon={service.icon} className="h-5 w-5" />
                       </span>
-                      <span className="font-mono text-xs font-medium text-muted">
+                      <span className="font-mono text-xs font-semibold text-muted">
                         {service.code}
                       </span>
                     </div>
@@ -267,8 +269,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. FEATURED PROJECTS WITH INTERACTIVE SCREEN-RECORDING WALKTHROUGHS */}
-      <section className="border-b border-line bg-surface py-20 text-slate-ink sm:py-24">
+      {/* 5. FEATURED PROJECTS WITH INTERACTIVE SCREEN-RECORDING WALKTHROUGHS */}
+      <section className="border-b border-line bg-cream py-20 text-slate-ink sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 border-b border-line pb-8 md:flex-row md:items-end">
             <div>
@@ -286,7 +288,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/work"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-brand hover:underline"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-slate-ink shadow-warm-sm transition-colors hover:border-emerald-brand hover:text-emerald-brand"
             >
               <span>Explore All Case Studies</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -296,12 +298,12 @@ export default function HomePage() {
           <div className="mt-10 grid gap-8 md:grid-cols-2">
             {portfolioProjects.map((project, idx) => (
               <Reveal key={project.slug} delay={idx * 0.05}>
-                <article className="flex h-full flex-col justify-between rounded-2xl border border-line bg-white p-6 shadow-xs transition-all hover:border-emerald-brand/50 hover:shadow-md">
+                <article className="flex h-full flex-col justify-between rounded-3xl border border-line bg-white p-6 shadow-warm-sm transition-all hover:-translate-y-0.5 hover:border-emerald-brand/45 hover:shadow-warm-lg">
                   <div>
                     <ProjectWalkthroughPlayer project={project} compact />
 
                     <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
-                      <span className="rounded-md border border-emerald-brand/25 bg-elevated px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-deep">
+                      <span className="rounded-full border border-emerald-brand/25 bg-elevated px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-deep">
                         {project.sampleLabel}
                       </span>
                       <span className="font-mono text-xs text-muted">
@@ -320,7 +322,7 @@ export default function HomePage() {
                       {project.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-[11px] text-slate-ink"
+                          className="rounded-full border border-line bg-canvas px-3 py-1 font-mono text-[11px] font-medium text-slate-ink"
                         >
                           {tech}
                         </span>
@@ -331,10 +333,13 @@ export default function HomePage() {
                   <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-line pt-5">
                     <Link
                       href={`/work/${project.slug}`}
-                      className="inline-flex items-center gap-2 rounded-lg bg-emerald-brand px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-emerald-deep"
+                      className="inline-flex items-center gap-2 rounded-full bg-slate-ink px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-cream transition-all hover:bg-[#143A2C]"
                     >
                       <span>View Case Study</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 text-lime-accent"
+                        aria-hidden="true"
+                      />
                     </Link>
                     {project.liveDemoUrl && (
                       <a
@@ -355,15 +360,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. INTERACTIVE SCOPE ESTIMATOR */}
-      <section className="border-b border-line bg-canvas py-20 text-slate-ink sm:py-24">
+      {/* 6. INTERACTIVE SCOPE ESTIMATOR */}
+      <section className="border-b border-line bg-white py-20 text-slate-ink sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScopeEstimator />
         </div>
       </section>
 
-      {/* 6. WHY CHOOSE US */}
-      <section className="border-b border-line bg-surface py-20 text-slate-ink sm:py-24">
+      {/* 7. WHY CHOOSE US */}
+      <section className="border-b border-line bg-canvas py-20 text-slate-ink sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
@@ -384,12 +389,12 @@ export default function HomePage() {
               {whyChooseUs.map((item) => (
                 <div
                   key={item.code}
-                  className="rounded-xl border border-line bg-white p-6 shadow-xs"
+                  className="rounded-2xl border border-line bg-white p-6 shadow-warm-sm transition-all hover:shadow-warm-md"
                 >
-                  <span className="font-mono text-xs font-bold text-emerald-brand">
+                  <span className="inline-flex rounded-full bg-elevated px-2.5 py-0.5 font-mono text-xs font-bold text-emerald-deep">
                     {item.code}
                   </span>
-                  <h3 className="mt-2 font-display text-lg font-bold text-slate-ink">
+                  <h3 className="mt-3 font-display text-lg font-bold text-slate-ink">
                     {item.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -402,8 +407,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. DEVELOPMENT PROCESS TIMELINE */}
-      <section className="border-b border-line bg-canvas py-20 text-slate-ink sm:py-24">
+      {/* 8. INTERACTIVE DEVELOPMENT PROCESS STATIONS */}
+      <section className="border-b border-line bg-cream py-20 text-slate-ink sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 border-b border-line pb-8 md:flex-row md:items-end">
             <div>
@@ -411,48 +416,24 @@ export default function HomePage() {
                 05 / Delivery Methodology
               </p>
               <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-ink sm:text-4xl">
-                Our 7-Stage Development Process
+                How {brandConfig.name} Works — 7 Clear Stages
               </h2>
             </div>
             <Link
               href="/process"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-brand hover:underline"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-slate-ink shadow-warm-sm transition-colors hover:border-emerald-brand hover:text-emerald-brand"
             >
               <span>Explore Full Process</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
-          <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {processSteps.map((step, idx) => (
-              <Reveal key={step.number} delay={idx * 0.04}>
-                <li className="flex h-full flex-col justify-between rounded-xl border border-line bg-surface p-6">
-                  <div>
-                    <div className="flex items-center justify-between border-b border-line pb-3">
-                      <span className="font-mono text-sm font-bold text-emerald-brand">
-                        {step.number}
-                      </span>
-                      <span
-                        className="h-2 w-2 rounded-full bg-cobalt"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <h3 className="mt-4 font-display text-lg font-bold text-slate-ink">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">
-                      {step.summary}
-                    </p>
-                  </div>
-                </li>
-              </Reveal>
-            ))}
-          </ol>
+          <ProcessStations />
         </div>
       </section>
 
-      {/* 8. TECHNOLOGY STACK */}
-      <section className="border-b border-line bg-surface py-20 text-slate-ink sm:py-24">
+      {/* 9. TECHNOLOGY STACK */}
+      <section className="border-b border-line bg-white py-20 text-slate-ink sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-emerald-brand">
@@ -471,7 +452,7 @@ export default function HomePage() {
             {techStackGroups.map((group) => (
               <div
                 key={group.category}
-                className="rounded-xl border border-line bg-white p-6 shadow-xs"
+                className="rounded-2xl border border-line bg-canvas p-6 shadow-warm-sm"
               >
                 <h3 className="font-display text-lg font-bold text-slate-ink">
                   {group.category}
@@ -498,7 +479,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. TESTIMONIALS & VERIFIED REVIEW COLLECTION */}
+      {/* 10. TESTIMONIALS & VERIFIED REVIEW COLLECTION */}
       <section className="border-b border-line bg-canvas py-20 text-slate-ink sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 border-b border-line pb-6 md:flex-row md:items-end">
@@ -524,7 +505,7 @@ export default function HomePage() {
               {testimonialsData.map((t) => (
                 <blockquote
                   key={t.id}
-                  className="rounded-xl border border-line bg-surface p-6"
+                  className="rounded-2xl border border-line bg-white p-6 shadow-warm-sm"
                 >
                   <p className="text-sm leading-relaxed text-slate-ink">
                     &ldquo;{t.feedback}&rdquo;
@@ -541,10 +522,10 @@ export default function HomePage() {
               ))}
             </div>
           ) : (
-            <div className="mt-10 rounded-2xl border border-dashed border-emerald-brand/35 bg-surface p-8 sm:p-10">
+            <div className="mt-10 rounded-3xl border border-dashed border-emerald-brand/35 bg-white p-8 shadow-warm-sm sm:p-10">
               <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-8">
-                  <span className="inline-block rounded-md border border-emerald-brand/25 bg-elevated px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-deep">
+                  <span className="inline-block rounded-full border border-emerald-brand/25 bg-elevated px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-deep">
                     Verified Reviews Only
                   </span>
                   <h3 className="mt-4 font-display text-xl font-bold text-slate-ink">
@@ -561,14 +542,17 @@ export default function HomePage() {
                 <div className="flex flex-col gap-2.5 lg:col-span-4 lg:items-end">
                   <Link
                     href="/submit-review"
-                    className="inline-flex items-center gap-2 rounded-lg bg-emerald-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-deep"
+                    className="inline-flex items-center gap-2 rounded-full bg-slate-ink px-6 py-3 text-sm font-bold text-cream shadow-warm-sm transition-colors hover:bg-[#143A2C]"
                   >
                     <span>Submit Client Review</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowUpRight
+                      className="h-4 w-4 text-lime-accent"
+                      aria-hidden="true"
+                    />
                   </Link>
                   <Link
                     href="/schedule-call"
-                    className="inline-flex items-center gap-2 rounded-lg border border-line bg-white px-5 py-2.5 text-xs font-semibold text-slate-ink hover:border-emerald-brand hover:text-emerald-brand"
+                    className="inline-flex items-center gap-2 rounded-full border border-line bg-canvas px-5 py-2.5 text-xs font-semibold text-slate-ink hover:border-emerald-brand hover:text-emerald-brand"
                   >
                     <span>Schedule a Discovery Call</span>
                   </Link>
@@ -579,8 +563,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 10. FAQ ACCORDION */}
-      <section className="bg-surface py-20 text-slate-ink sm:py-24">
+      {/* 11. FAQ ACCORDION */}
+      <section className="bg-white py-20 text-slate-ink sm:py-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-emerald-brand">
@@ -597,7 +581,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 11. FINAL CTA */}
+      {/* 12. FINAL CTA */}
       <FinalCtaSection />
     </>
   );
