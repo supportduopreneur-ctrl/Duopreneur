@@ -1,11 +1,10 @@
 import { z } from "zod";
 
 export const budgetOptions = [
-  "Under $3,000 (Focused MVP / Website)",
-  "$3,000 – $8,000",
-  "$8,000 – $20,000",
-  "$20,000 – $50,000",
-  "$50,000+ (Enterprise / Multi-Phase)",
+  "₹10,000 – ₹15,000",
+  "₹15,000 – ₹40,000",
+  "₹40,000 – ₹1,00,000",
+  "₹1,00,000+",
   "Need Guidance / Not Sure Yet",
 ] as const;
 
