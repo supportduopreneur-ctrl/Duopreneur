@@ -3,13 +3,15 @@ export interface TestimonialItem {
   clientName: string;
   company: string;
   profileImage?: string;
+  videoUrl?: string;
+  posterImage?: string;
   feedback: string;
   projectType: string;
 }
 
 /**
  * Intentionally empty until verified client engagements are published.
- * Never populate fabricated client quotes or fictional profiles.
+ * Supports both written reviews and client satisfaction videos (videoUrl: "/reviews/client-1.mp4").
  */
 export const testimonialsData: TestimonialItem[] = [];
 
