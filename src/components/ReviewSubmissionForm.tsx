@@ -76,9 +76,7 @@ export function ReviewSubmissionForm() {
 
       if (!res.ok || !json.ok) {
         setStatus("error");
-        setErrorMsg(
-          json.message || "Unable to submit your review right now."
-        );
+        setErrorMsg(json.message || "Unable to submit your review right now.");
         return;
       }
 
@@ -99,32 +97,32 @@ export function ReviewSubmissionForm() {
       <div
         role="status"
         aria-live="polite"
-        className="border border-lime/40 bg-ink-surface p-8 text-white sm:p-12"
+        className="rounded-2xl border border-emerald-brand/30 bg-white p-8 text-slate-ink shadow-xs sm:p-12"
       >
         <div className="flex items-start gap-4">
           <CheckCircle2
-            className="mt-1 h-7 w-7 shrink-0 text-lime"
+            className="mt-1 h-7 w-7 shrink-0 text-emerald-brand"
             aria-hidden="true"
           />
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-lime">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-emerald-brand">
               Feedback Recorded
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold text-white">
+            <h2 className="mt-2 font-display text-3xl font-bold text-slate-ink">
               Thank you for reviewing your project, {clientName}.
             </h2>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
               {serverMessage}
             </p>
             {reviewId && (
-              <p className="mt-4 inline-block border border-white/15 bg-ink px-3 py-1.5 font-mono text-xs text-lime">
+              <p className="mt-4 inline-block rounded-lg border border-line bg-surface px-3 py-1.5 font-mono text-xs font-semibold text-emerald-deep">
                 Review ID: {reviewId}
               </p>
             )}
             <div className="mt-8">
               <Link
                 href="/"
-                className="inline-block bg-lime px-5 py-3 text-sm font-semibold text-ink hover:bg-white"
+                className="inline-block rounded-lg bg-emerald-brand px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-deep"
               >
                 Return Home
               </Link>
@@ -142,7 +140,7 @@ export function ReviewSubmissionForm() {
       onFocus={() => {
         if (mountTimeRef.current === null) mountTimeRef.current = Date.now();
       }}
-      className="border border-white/10 bg-ink-surface p-6 text-white sm:p-10"
+      className="rounded-2xl border border-line bg-white p-6 text-slate-ink shadow-xs sm:p-10"
     >
       <div className="visually-hidden" aria-hidden="true">
         <label htmlFor="rev-websiteUrl">Leave empty</label>
@@ -160,7 +158,7 @@ export function ReviewSubmissionForm() {
       {errorMsg && (
         <div
           role="alert"
-          className="mb-6 flex items-start gap-2.5 border border-red-400/40 bg-red-950/50 p-4 text-sm text-red-200"
+          className="mb-6 flex items-start gap-2.5 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-900"
         >
           <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
           <span>{errorMsg}</span>
@@ -180,7 +178,7 @@ export function ReviewSubmissionForm() {
             autoComplete="name"
             value={clientName}
             onChange={(e) => setClientName(e.target.value)}
-            className="field-control border border-white/20 bg-ink px-3.5 text-white"
+            className="field-control rounded-lg border border-line bg-surface/60 px-3.5 text-slate-ink"
           />
         </div>
 
@@ -195,7 +193,7 @@ export function ReviewSubmissionForm() {
             value={roleOrTitle}
             onChange={(e) => setRoleOrTitle(e.target.value)}
             placeholder="e.g., Founder, Product Manager"
-            className="field-control border border-white/20 bg-ink px-3.5 text-white placeholder:text-muted"
+            className="field-control rounded-lg border border-line bg-surface/60 px-3.5 text-slate-ink placeholder:text-muted"
           />
         </div>
 
@@ -211,7 +209,7 @@ export function ReviewSubmissionForm() {
             autoComplete="organization"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
-            className="field-control border border-white/20 bg-ink px-3.5 text-white"
+            className="field-control rounded-lg border border-line bg-surface/60 px-3.5 text-slate-ink"
           />
         </div>
 
@@ -226,7 +224,7 @@ export function ReviewSubmissionForm() {
             required
             value={projectName}
             onChange={(e) => setProjectName(e.target.value)}
-            className="field-control border border-white/20 bg-ink px-3.5 text-white"
+            className="field-control rounded-lg border border-line bg-surface/60 px-3.5 text-slate-ink"
           />
         </div>
 
@@ -239,7 +237,7 @@ export function ReviewSubmissionForm() {
             name="projectType"
             value={projectType}
             onChange={(e) => setProjectType(e.target.value)}
-            className="field-control border border-white/20 bg-ink px-3.5 text-white"
+            className="field-control rounded-lg border border-line bg-surface/60 px-3.5 text-slate-ink"
           >
             {serviceOptions.map((opt) => (
               <option key={opt} value={opt}>
@@ -250,7 +248,7 @@ export function ReviewSubmissionForm() {
         </div>
 
         <fieldset className="flex flex-col gap-1.5">
-          <legend className="text-sm font-semibold text-white">
+          <legend className="text-sm font-semibold text-slate-ink">
             Overall Rating <span aria-hidden="true">*</span>
           </legend>
           <div className="flex items-center gap-2 pt-1">
@@ -264,14 +262,14 @@ export function ReviewSubmissionForm() {
                   aria-pressed={rating === star}
                   onClick={() => setRating(star)}
                   className={cn(
-                    "flex h-11 w-11 items-center justify-center border transition-colors",
+                    "flex h-11 w-11 items-center justify-center rounded-lg border transition-colors",
                     filled
-                      ? "border-lime bg-lime/15 text-lime"
-                      : "border-white/15 bg-ink text-muted hover:text-white"
+                      ? "border-emerald-brand bg-elevated text-emerald-brand"
+                      : "border-line bg-surface text-muted hover:text-slate-ink"
                   )}
                 >
                   <Star
-                    className={cn("h-5 w-5", filled && "fill-lime")}
+                    className={cn("h-5 w-5", filled && "fill-[#0D8F76]")}
                     aria-hidden="true"
                   />
                 </button>
@@ -296,17 +294,17 @@ export function ReviewSubmissionForm() {
             aria-describedby="rev-fb-hint"
             value={feedback}
             onChange={(e) => setFeedback(e.target.value)}
-            className="field-control min-h-[140px] border border-white/20 bg-ink p-3.5 text-white"
+            className="field-control min-h-[140px] rounded-lg border border-line bg-surface/60 p-3.5 text-slate-ink"
           />
         </div>
 
         <div className="sm:col-span-2">
-          <label className="flex cursor-pointer items-start gap-3 border border-white/15 bg-ink p-4 text-sm text-white/90">
+          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-surface p-4 text-sm text-slate-ink">
             <input
               type="checkbox"
               checked={consentToPublish}
               onChange={(e) => setConsentToPublish(e.target.checked)}
-              className="mt-0.5 h-4 w-4 shrink-0 accent-lime"
+              className="mt-0.5 h-4 w-4 shrink-0 accent-[#0D8F76]"
             />
             <span>
               I give permission to display this verified review (with my name,
@@ -316,14 +314,14 @@ export function ReviewSubmissionForm() {
         </div>
       </div>
 
-      <div className="mt-7 flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-7 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="font-mono text-xs text-muted">
           Reviews are verified before publication.
         </p>
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex min-h-12 items-center justify-center gap-2 bg-lime px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-emerald-brand px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-deep disabled:cursor-not-allowed disabled:opacity-60"
         >
           {status === "submitting" ? (
             <>

@@ -1,23 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --bg-ink: #101820;
-  --bg-ink-surface: #151f2b;
-  --bg-ink-elevated: #1c2836;
-  --accent-lime: #c7f36b;
-  --accent-blue: #5b6cff;
-  --text-on-dark: #ffffff;
-  --text-muted: #9ba5ac;
-  --border-dark: rgba(255, 255, 255, 0.11);
+  --bg-canvas: #ffffff;
+  --bg-surface: #f4f8f7;
+  --bg-elevated: #e9f2ef;
+  --ink-slate: #1e2c33;
+  --ink-muted: #52646e;
+  --brand-emerald: #0d8f76;
+  --brand-emerald-dark: #09705c;
+  --brand-cobalt: #2b59ff;
+  --border-subtle: #dce6e3;
 }
 
 @theme inline {
-  --color-ink: var(--bg-ink);
-  --color-ink-surface: var(--bg-ink-surface);
-  --color-ink-elevated: var(--bg-ink-elevated);
-  --color-lime: var(--accent-lime);
-  --color-blue: var(--accent-blue);
-  --color-muted: var(--text-muted);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-slate-ink: var(--ink-slate);
+  --color-muted: var(--ink-muted);
+  --color-emerald-brand: var(--brand-emerald);
+  --color-emerald-deep: var(--brand-emerald-dark);
+  --color-cobalt: var(--brand-cobalt);
+  --color-line: var(--border-subtle);
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
@@ -25,7 +29,7 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -35,24 +39,31 @@ html {
 }
 
 body {
-  background-color: var(--bg-ink);
-  color: var(--text-on-dark);
+  background-color: var(--bg-canvas);
+  color: var(--ink-slate);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
-/* Architectural hairline grid */
-.bg-grid-dark {
+/* Subtle light architectural grid */
+.bg-grid-light {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(13, 143, 118, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 143, 118, 0.055) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+/* Soft ambient glow for hero & CTA surfaces */
+.bg-hero-glow {
+  background:
+    radial-gradient(circle at 78% 35%, rgba(13, 143, 118, 0.11), transparent 48%),
+    radial-gradient(circle at 18% 75%, rgba(43, 89, 255, 0.06), transparent 45%);
 }
 
 /* High-contrast focus rings */
 :where(a[href], button, summary, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--accent-lime);
+  outline: 2px solid var(--brand-emerald);
   outline-offset: 3px;
 }
 

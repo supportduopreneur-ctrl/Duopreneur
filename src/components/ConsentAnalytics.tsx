@@ -87,13 +87,13 @@ export function ConsentAnalytics() {
       {consent === "unknown" && (
         <aside
           aria-label="Cookie and analytics preferences"
-          className="fixed bottom-4 right-4 z-50 max-w-sm border border-white/15 bg-ink-surface p-4 text-xs text-white shadow-2xl"
+          className="fixed bottom-4 right-4 z-50 max-w-sm rounded-xl border border-line bg-white p-4 text-xs text-slate-ink shadow-2xl"
         >
-          <p className="font-semibold text-white">Analytics Consent</p>
+          <p className="font-semibold text-slate-ink">Analytics Consent</p>
           <p className="mt-1.5 leading-relaxed text-muted">
             We use optional Google Analytics 4 solely after your consent to
             understand enquiry traffic. Read our{" "}
-            <Link href="/cookie-policy" className="text-lime underline">
+            <Link href="/cookie-policy" className="text-emerald-brand underline">
               Cookie Policy
             </Link>
             .
@@ -102,14 +102,14 @@ export function ConsentAnalytics() {
             <button
               type="button"
               onClick={() => updateConsent("granted")}
-              className="bg-lime px-3 py-1.5 font-semibold text-ink hover:bg-white"
+              className="rounded-lg bg-emerald-brand px-3 py-1.5 font-semibold text-white hover:bg-emerald-deep"
             >
               Accept
             </button>
             <button
               type="button"
               onClick={() => updateConsent("denied")}
-              className="border border-white/20 px-3 py-1.5 font-medium text-white hover:border-white"
+              className="rounded-lg border border-line px-3 py-1.5 font-medium text-slate-ink hover:border-emerald-brand"
             >
               Decline
             </button>

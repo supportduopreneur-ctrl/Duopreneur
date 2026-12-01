@@ -217,38 +217,38 @@ export function ProjectWizardForm() {
       <div
         role="status"
         aria-live="polite"
-        className="border border-lime/30 bg-ink-surface p-8 text-white sm:p-12"
+        className="rounded-2xl border border-emerald-brand/30 bg-white p-8 text-slate-ink shadow-xs sm:p-12"
       >
         <div className="flex items-start gap-4">
           <CheckCircle2
-            className="mt-1 h-7 w-7 shrink-0 text-lime"
+            className="mt-1 h-7 w-7 shrink-0 text-emerald-brand"
             aria-hidden="true"
           />
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-lime">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-emerald-brand">
               Brief Logged Successfully
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold text-white">
+            <h2 className="mt-2 font-display text-3xl font-bold text-slate-ink">
               Thank you, {values.fullName}.
             </h2>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
               {serverMessage}
             </p>
             {referenceId && (
-              <p className="mt-4 inline-block border border-white/15 bg-ink px-3 py-1.5 font-mono text-xs text-lime">
+              <p className="mt-4 inline-block rounded-lg border border-line bg-surface px-3 py-1.5 font-mono text-xs font-semibold text-emerald-deep">
                 Reference ID: {referenceId}
               </p>
             )}
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/schedule-call"
-                className="bg-lime px-5 py-3 text-sm font-semibold text-ink hover:bg-white"
+                className="rounded-lg bg-emerald-brand px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-deep"
               >
                 Book Discovery Call
               </Link>
               <Link
                 href="/work"
-                className="border border-white/20 px-5 py-3 text-sm font-semibold text-white hover:border-lime"
+                className="rounded-lg border border-line bg-surface px-5 py-3 text-sm font-semibold text-slate-ink hover:border-emerald-brand"
               >
                 Explore Sample Case Studies
               </Link>
@@ -260,10 +260,10 @@ export function ProjectWizardForm() {
   }
 
   return (
-    <div className="border border-white/10 bg-ink-surface p-6 text-white sm:p-10">
+    <div className="rounded-2xl border border-line bg-white p-6 text-slate-ink shadow-xs sm:p-10">
       <nav
         aria-label="Project enquiry progress"
-        className="border-b border-white/10 pb-6"
+        className="border-b border-line pb-6"
       >
         <ol className="grid grid-cols-2 gap-2 sm:grid-cols-5">
           {STEPS.map((item) => {
@@ -274,21 +274,21 @@ export function ProjectWizardForm() {
                 key={item.number}
                 aria-current={isCurrent ? "step" : undefined}
                 className={cn(
-                  "border px-3 py-2.5 text-left transition-colors",
+                  "rounded-xl border px-3 py-2.5 text-left transition-colors",
                   isCurrent
-                    ? "border-lime bg-lime text-ink"
+                    ? "border-emerald-brand bg-emerald-brand text-white"
                     : isDone
-                      ? "border-blue/40 bg-blue/15 text-white"
-                      : "border-white/10 bg-ink text-muted"
+                      ? "border-emerald-brand/30 bg-elevated text-slate-ink"
+                      : "border-line bg-surface text-muted"
                 )}
               >
                 <span
                   className={cn(
-                    "block font-mono text-[10px] uppercase tracking-wider",
+                    "block font-mono text-[10px] font-semibold uppercase tracking-wider",
                     isCurrent
-                      ? "text-ink/80"
+                      ? "text-white/90"
                       : isDone
-                        ? "text-lime"
+                        ? "text-emerald-deep"
                         : "text-muted"
                   )}
                 >
@@ -322,7 +322,7 @@ export function ProjectWizardForm() {
         {stepError && (
           <div
             role="alert"
-            className="mb-6 flex items-start gap-2.5 border border-red-400/40 bg-red-950/50 p-4 text-sm text-red-200"
+            className="mb-6 flex items-start gap-2.5 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-900"
           >
             <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
             <span>{stepError}</span>
@@ -332,7 +332,7 @@ export function ProjectWizardForm() {
         {status === "error" && serverMessage && (
           <div
             role="alert"
-            className="mb-6 flex items-start gap-2.5 border border-red-400/40 bg-red-950/50 p-4 text-sm text-red-200"
+            className="mb-6 flex items-start gap-2.5 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-900"
           >
             <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
             <span>{serverMessage}</span>
@@ -345,7 +345,7 @@ export function ProjectWizardForm() {
               id="step-1-heading"
               ref={stepHeadingRef}
               tabIndex={-1}
-              className="font-display text-2xl font-bold text-white focus:outline-none"
+              className="font-display text-2xl font-bold text-slate-ink focus:outline-none"
             >
               Step 1: Contact Information
             </h2>
@@ -369,7 +369,7 @@ export function ProjectWizardForm() {
                   onChange={(e) =>
                     setValues((p) => ({ ...p, fullName: e.target.value }))
                   }
-                  className="field-control border border-white/20 bg-ink px-3.5 text-white"
+                  className="field-control rounded-lg border border-line bg-surface/60 px-3.5 text-slate-ink"
                 />
               </div>
 
@@ -391,7 +391,7 @@ export function ProjectWizardForm() {
                   onChange={(e) =>
                     setValues((p) => ({ ...p, email: e.target.value }))
                   }
-                  className="field-control border border-white/20 bg-ink px-3.5 text-white"
+                  className="field-control rounded-lg border border-line bg-surface/60 px-3.5 text-slate-ink"
                 />
               </div>
 
@@ -411,7 +411,7 @@ export function ProjectWizardForm() {
                   onChange={(e) =>
                     setValues((p) => ({ ...p, phone: e.target.value }))
                   }
-                  className="field-control border border-white/20 bg-ink px-3.5 text-white"
+                  className="field-control rounded-lg border border-line bg-surface/60 px-3.5 text-slate-ink"
                 />
               </div>
 
@@ -430,7 +430,7 @@ export function ProjectWizardForm() {
                   onChange={(e) =>
                     setValues((p) => ({ ...p, company: e.target.value }))
                   }
-                  className="field-control border border-white/20 bg-ink px-3.5 text-white"
+                  className="field-control rounded-lg border border-line bg-surface/60 px-3.5 text-slate-ink"
                 />
               </div>
             </div>
@@ -443,7 +443,7 @@ export function ProjectWizardForm() {
               id="step-2-heading"
               ref={stepHeadingRef}
               tabIndex={-1}
-              className="font-display text-2xl font-bold text-white focus:outline-none"
+              className="font-display text-2xl font-bold text-slate-ink focus:outline-none"
             >
               Step 2: Select Required Services
             </h2>
@@ -462,17 +462,17 @@ export function ProjectWizardForm() {
                     <label
                       key={service}
                       className={cn(
-                        "flex min-h-14 cursor-pointer items-center gap-3 border p-3.5 text-sm font-medium transition-colors",
+                        "flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border p-3.5 text-sm font-medium transition-colors",
                         checked
-                          ? "border-lime bg-lime/10 text-white"
-                          : "border-white/15 bg-ink text-white/85 hover:border-white/35"
+                          ? "border-emerald-brand bg-elevated text-emerald-deep"
+                          : "border-line bg-surface/60 text-slate-ink hover:border-emerald-brand/50"
                       )}
                     >
                       <input
                         type="checkbox"
                         checked={checked}
                         onChange={() => toggleService(service)}
-                        className="h-4 w-4 shrink-0 accent-lime"
+                        className="h-4 w-4 shrink-0 accent-[#0D8F76]"
                       />
                       <span>{service}</span>
                     </label>
@@ -489,13 +489,13 @@ export function ProjectWizardForm() {
               id="step-3-heading"
               ref={stepHeadingRef}
               tabIndex={-1}
-              className="font-display text-2xl font-bold text-white focus:outline-none"
+              className="font-display text-2xl font-bold text-slate-ink focus:outline-none"
             >
               Step 3: Project Details
             </h2>
             <p className="mt-1 text-sm text-muted">
-              Help us understand what you&rsquo;re building and your current starting
-              point.
+              Help us understand what you&rsquo;re building and your current
+              starting point.
             </p>
 
             <div className="mt-6 space-y-5">
@@ -513,12 +513,12 @@ export function ProjectWizardForm() {
                     setValues((p) => ({ ...p, projectTitle: e.target.value }))
                   }
                   placeholder="e.g., B2B Client Portal or D2C Commerce Launch"
-                  className="field-control border border-white/20 bg-ink px-3.5 text-white placeholder:text-muted"
+                  className="field-control rounded-lg border border-line bg-surface/60 px-3.5 text-slate-ink placeholder:text-muted"
                 />
               </div>
 
               <fieldset>
-                <legend className="text-sm font-semibold text-white">
+                <legend className="text-sm font-semibold text-slate-ink">
                   Starting Point <span aria-hidden="true">*</span>
                 </legend>
                 <div className="mt-2 grid gap-3 sm:grid-cols-3">
@@ -539,10 +539,10 @@ export function ProjectWizardForm() {
                     <label
                       key={option.value}
                       className={cn(
-                        "flex min-h-12 cursor-pointer items-center gap-2.5 border px-3.5 text-sm font-medium",
+                        "flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 text-sm font-medium",
                         values.existingState === option.value
-                          ? "border-lime bg-lime/10 text-white"
-                          : "border-white/15 bg-ink text-white/85"
+                          ? "border-emerald-brand bg-elevated text-emerald-deep"
+                          : "border-line bg-surface/60 text-slate-ink"
                       )}
                     >
                       <input
@@ -557,7 +557,7 @@ export function ProjectWizardForm() {
                               option.value as ProjectWizardInput["existingState"],
                           }))
                         }
-                        className="h-4 w-4 accent-lime"
+                        className="h-4 w-4 accent-[#0D8F76]"
                       />
                       <span>{option.label}</span>
                     </label>
@@ -584,7 +584,7 @@ export function ProjectWizardForm() {
                   onChange={(e) =>
                     setValues((p) => ({ ...p, projectSummary: e.target.value }))
                   }
-                  className="field-control min-h-[140px] border border-white/20 bg-ink p-3.5 text-white"
+                  className="field-control min-h-[140px] rounded-lg border border-line bg-surface/60 p-3.5 text-slate-ink"
                 />
               </div>
 
@@ -604,7 +604,7 @@ export function ProjectWizardForm() {
                     setValues((p) => ({ ...p, referenceLinks: e.target.value }))
                   }
                   placeholder="https://..."
-                  className="field-control border border-white/20 bg-ink px-3.5 text-white placeholder:text-muted"
+                  className="field-control rounded-lg border border-line bg-surface/60 px-3.5 text-slate-ink placeholder:text-muted"
                 />
               </div>
             </div>
@@ -617,7 +617,7 @@ export function ProjectWizardForm() {
               id="step-4-heading"
               ref={stepHeadingRef}
               tabIndex={-1}
-              className="font-display text-2xl font-bold text-white focus:outline-none"
+              className="font-display text-2xl font-bold text-slate-ink focus:outline-none"
             >
               Step 4: Budget &amp; Timeline
             </h2>
@@ -641,7 +641,7 @@ export function ProjectWizardForm() {
                       estimatedBudget: e.target.value,
                     }))
                   }
-                  className="field-control border border-white/20 bg-ink px-3.5 text-white"
+                  className="field-control rounded-lg border border-line bg-surface/60 px-3.5 text-slate-ink"
                 >
                   <option value="">Select budget range...</option>
                   {budgetOptions.map((opt) => (
@@ -667,7 +667,7 @@ export function ProjectWizardForm() {
                       projectTimeline: e.target.value,
                     }))
                   }
-                  className="field-control border border-white/20 bg-ink px-3.5 text-white"
+                  className="field-control rounded-lg border border-line bg-surface/60 px-3.5 text-slate-ink"
                 >
                   <option value="">Select timeline...</option>
                   {timelineOptions.map((opt) => (
@@ -679,7 +679,7 @@ export function ProjectWizardForm() {
               </div>
 
               <fieldset className="sm:col-span-2">
-                <legend className="text-sm font-semibold text-white">
+                <legend className="text-sm font-semibold text-slate-ink">
                   Preferred Follow-Up Channel <span aria-hidden="true">*</span>
                 </legend>
                 <div className="mt-2 grid gap-3 sm:grid-cols-3">
@@ -688,10 +688,10 @@ export function ProjectWizardForm() {
                       <label
                         key={channel}
                         className={cn(
-                          "flex min-h-12 cursor-pointer items-center gap-2.5 border px-3.5 text-sm font-medium",
+                          "flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 text-sm font-medium",
                           values.preferredChannel === channel
-                            ? "border-lime bg-lime/10 text-white"
-                            : "border-white/15 bg-ink text-white/85"
+                            ? "border-emerald-brand bg-elevated text-emerald-deep"
+                            : "border-line bg-surface/60 text-slate-ink"
                         )}
                       >
                         <input
@@ -705,7 +705,7 @@ export function ProjectWizardForm() {
                               preferredChannel: channel,
                             }))
                           }
-                          className="h-4 w-4 accent-lime"
+                          className="h-4 w-4 accent-[#0D8F76]"
                         />
                         <span>{channel}</span>
                       </label>
@@ -723,7 +723,7 @@ export function ProjectWizardForm() {
               id="step-5-heading"
               ref={stepHeadingRef}
               tabIndex={-1}
-              className="font-display text-2xl font-bold text-white focus:outline-none"
+              className="font-display text-2xl font-bold text-slate-ink focus:outline-none"
             >
               Step 5: Review &amp; Submit
             </h2>
@@ -731,30 +731,30 @@ export function ProjectWizardForm() {
               Confirm your details before sending your project brief.
             </p>
 
-            <dl className="mt-6 divide-y divide-white/10 border border-white/15 bg-ink">
+            <dl className="mt-6 divide-y divide-line rounded-xl border border-line bg-surface">
               <div className="grid gap-1 px-4 py-3 sm:grid-cols-3">
-                <dt className="font-mono text-xs uppercase text-lime">
+                <dt className="font-mono text-xs font-semibold uppercase text-emerald-deep">
                   Contact
                 </dt>
-                <dd className="text-sm font-medium text-white sm:col-span-2">
+                <dd className="text-sm font-medium text-slate-ink sm:col-span-2">
                   {values.fullName} ({values.email})
                   {values.company ? ` — ${values.company}` : ""}
                   {values.phone ? ` • ${values.phone}` : ""}
                 </dd>
               </div>
               <div className="grid gap-1 px-4 py-3 sm:grid-cols-3">
-                <dt className="font-mono text-xs uppercase text-lime">
+                <dt className="font-mono text-xs font-semibold uppercase text-emerald-deep">
                   Services
                 </dt>
-                <dd className="text-sm font-medium text-white sm:col-span-2">
+                <dd className="text-sm font-medium text-slate-ink sm:col-span-2">
                   {values.services.join(", ")}
                 </dd>
               </div>
               <div className="grid gap-1 px-4 py-3 sm:grid-cols-3">
-                <dt className="font-mono text-xs uppercase text-lime">
+                <dt className="font-mono text-xs font-semibold uppercase text-emerald-deep">
                   Project
                 </dt>
-                <dd className="text-sm text-white sm:col-span-2">
+                <dd className="text-sm text-slate-ink sm:col-span-2">
                   <p className="font-semibold">{values.projectTitle}</p>
                   <p className="mt-1 whitespace-pre-line text-muted">
                     {values.projectSummary}
@@ -762,10 +762,10 @@ export function ProjectWizardForm() {
                 </dd>
               </div>
               <div className="grid gap-1 px-4 py-3 sm:grid-cols-3">
-                <dt className="font-mono text-xs uppercase text-lime">
+                <dt className="font-mono text-xs font-semibold uppercase text-emerald-deep">
                   Budget &amp; Timeline
                 </dt>
-                <dd className="text-sm font-medium text-white sm:col-span-2">
+                <dd className="text-sm font-medium text-slate-ink sm:col-span-2">
                   {values.estimatedBudget} &bull; {values.projectTimeline} &bull;
                   Follow-up via {values.preferredChannel}
                 </dd>
@@ -774,13 +774,13 @@ export function ProjectWizardForm() {
           </section>
         )}
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
           <div>
             {step > 1 && (
               <button
                 type="button"
                 onClick={handleBack}
-                className="inline-flex min-h-12 items-center gap-2 border border-white/20 px-5 py-2.5 text-sm font-semibold text-white hover:border-lime hover:text-lime"
+                className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-slate-ink hover:border-emerald-brand"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 <span>Previous</span>
@@ -793,7 +793,7 @@ export function ProjectWizardForm() {
               <button
                 type="button"
                 onClick={handleNext}
-                className="inline-flex min-h-12 items-center gap-2 bg-lime px-6 py-3 text-sm font-semibold text-ink hover:bg-white"
+                className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-emerald-brand px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-deep"
               >
                 <span>Continue</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -802,7 +802,7 @@ export function ProjectWizardForm() {
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="inline-flex min-h-12 items-center gap-2 bg-lime px-7 py-3 text-sm font-semibold text-ink hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-emerald-brand px-7 py-3 text-sm font-semibold text-white hover:bg-emerald-deep disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {status === "submitting" ? (
                   <>

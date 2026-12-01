@@ -30,8 +30,7 @@ export function PortfolioBrowser() {
 
   return (
     <div>
-      {/* Filter & Search Bar */}
-      <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-6 lg:flex-row lg:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-line pb-6 lg:flex-row lg:items-center">
         <div
           role="group"
           aria-label="Filter projects by category"
@@ -46,10 +45,10 @@ export function PortfolioBrowser() {
                 aria-pressed={active}
                 onClick={() => setSelectedCategory(category)}
                 className={cn(
-                  "min-h-11 border px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors",
+                  "min-h-11 rounded-lg border px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors",
                   active
-                    ? "border-lime bg-lime text-ink"
-                    : "border-white/15 bg-ink-surface text-white/85 hover:border-lime/60"
+                    ? "border-emerald-brand bg-emerald-brand text-white"
+                    : "border-line bg-white text-slate-ink hover:border-emerald-brand"
                 )}
               >
                 {category}
@@ -75,14 +74,14 @@ export function PortfolioBrowser() {
             autoCorrect="off"
             autoCapitalize="none"
             spellCheck={false}
-            className="field-control w-full border border-white/15 bg-ink-surface pl-10 pr-10 text-sm text-white placeholder:text-muted"
+            className="field-control w-full rounded-lg border border-line bg-white pl-10 pr-10 text-sm text-slate-ink placeholder:text-muted"
           />
           {query && (
             <button
               type="button"
               aria-label="Clear search"
               onClick={() => setQuery("")}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-muted hover:text-white"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-muted hover:text-slate-ink"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -90,25 +89,23 @@ export function PortfolioBrowser() {
         </search>
       </div>
 
-      {/* Results Count */}
       <p className="mt-5 font-mono text-xs text-muted" aria-live="polite">
         Showing {filteredProjects.length} of {portfolioProjects.length} sample
         case studies
       </p>
 
-      {/* Grid */}
       {filteredProjects.length > 0 ? (
         <div className="mt-6 grid gap-8 md:grid-cols-2">
           {filteredProjects.map((project) => (
             <article
               key={project.slug}
-              className="flex flex-col justify-between border border-white/10 bg-ink-surface p-6 transition-colors hover:border-lime/45"
+              className="flex flex-col justify-between rounded-2xl border border-line bg-white p-6 shadow-xs transition-all hover:border-emerald-brand/50 hover:shadow-md"
             >
               <div>
                 <ProjectWalkthroughPlayer project={project} compact />
 
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
-                  <span className="border border-blue/40 bg-blue/15 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-white">
+                  <span className="rounded-md border border-emerald-brand/25 bg-elevated px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-deep">
                     {project.sampleLabel}
                   </span>
                   <span className="font-mono text-xs text-muted">
@@ -116,7 +113,7 @@ export function PortfolioBrowser() {
                   </span>
                 </div>
 
-                <h2 className="mt-4 font-display text-2xl font-bold text-white">
+                <h2 className="mt-4 font-display text-2xl font-bold text-slate-ink">
                   {project.title}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -127,7 +124,7 @@ export function PortfolioBrowser() {
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="border border-white/12 bg-ink px-2.5 py-1 font-mono text-[11px] text-white/85"
+                      className="rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-[11px] text-slate-ink"
                     >
                       {tech}
                     </span>
@@ -135,10 +132,10 @@ export function PortfolioBrowser() {
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/10 pt-5">
+              <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-line pt-5">
                 <Link
                   href={`/work/${project.slug}`}
-                  className="inline-flex items-center gap-2 bg-lime px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-ink transition-colors hover:bg-white"
+                  className="inline-flex items-center gap-2 rounded-lg bg-emerald-brand px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-emerald-deep"
                 >
                   <span>View Case Study</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -148,7 +145,7 @@ export function PortfolioBrowser() {
                     href={project.liveDemoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-white underline hover:text-lime"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-slate-ink underline hover:text-emerald-brand"
                   >
                     <span>Live Demo</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -159,8 +156,8 @@ export function PortfolioBrowser() {
           ))}
         </div>
       ) : (
-        <div className="mt-8 border border-dashed border-white/20 bg-ink-surface p-10 text-center">
-          <p className="font-display text-lg font-bold text-white">
+        <div className="mt-8 rounded-2xl border border-dashed border-line bg-white p-10 text-center">
+          <p className="font-display text-lg font-bold text-slate-ink">
             No matching sample projects found.
           </p>
           <p className="mt-1 text-sm text-muted">
@@ -172,7 +169,7 @@ export function PortfolioBrowser() {
               setSelectedCategory("All");
               setQuery("");
             }}
-            className="mt-4 bg-lime px-4 py-2 text-xs font-semibold uppercase tracking-wider text-ink hover:bg-white"
+            className="mt-4 rounded-lg bg-emerald-brand px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white hover:bg-emerald-deep"
           >
             Reset Filters
           </button>

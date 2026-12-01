@@ -75,19 +75,19 @@ export default async function InsightArticlePage({
       />
 
       <article>
-        <header className="relative border-b border-white/10 bg-ink pb-16 pt-14 text-white sm:pb-20 sm:pt-16">
-          <div className="bg-grid-dark absolute inset-0" aria-hidden="true" />
+        <header className="relative border-b border-line bg-canvas bg-hero-glow pb-16 pt-14 text-slate-ink sm:pb-20 sm:pt-16">
+          <div className="bg-grid-light absolute inset-0" aria-hidden="true" />
           <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <Link
               href="/insights"
-              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted hover:text-lime"
+              className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-muted hover:text-emerald-brand"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Back to Insights</span>
             </Link>
 
             <div className="mt-8 flex flex-wrap items-center gap-4 text-xs">
-              <span className="border border-lime/40 bg-ink-surface px-3 py-1 font-mono uppercase tracking-wider text-lime">
+              <span className="rounded-md border border-emerald-brand/25 bg-elevated px-3 py-1 font-mono font-semibold uppercase tracking-wider text-emerald-deep">
                 {article.category}
               </span>
               <span className="inline-flex items-center gap-1.5 font-mono text-muted">
@@ -102,7 +102,7 @@ export default async function InsightArticlePage({
               </time>
             </div>
 
-            <h1 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
+            <h1 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight text-slate-ink sm:text-5xl">
               {article.title}
             </h1>
 
@@ -110,19 +110,21 @@ export default async function InsightArticlePage({
               {article.excerpt}
             </p>
 
-            <div className="mt-8 border-t border-white/10 pt-5 text-sm">
-              <p className="font-semibold text-white">{article.author.name}</p>
+            <div className="mt-8 border-t border-line pt-5 text-sm">
+              <p className="font-semibold text-slate-ink">
+                {article.author.name}
+              </p>
               <p className="text-xs text-muted">{article.author.role}</p>
             </div>
           </div>
         </header>
 
-        <div className="bg-ink py-16 text-white sm:py-20">
+        <div className="bg-surface py-16 text-slate-ink sm:py-20">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <div className="space-y-10 border border-white/10 bg-ink-surface p-7 sm:p-12">
+            <div className="space-y-10 rounded-2xl border border-line bg-white p-7 shadow-xs sm:p-12">
               {article.sections.map((section) => (
                 <section key={section.heading}>
-                  <h2 className="font-display text-2xl font-bold text-white">
+                  <h2 className="font-display text-2xl font-bold text-slate-ink">
                     {section.heading}
                   </h2>
                   <div className="mt-4 space-y-4 text-base leading-relaxed text-muted">
@@ -131,7 +133,7 @@ export default async function InsightArticlePage({
                     ))}
                   </div>
                   {section.bullets && (
-                    <ul className="mt-5 space-y-2.5 border-l-2 border-lime pl-5 text-sm leading-relaxed text-white/90">
+                    <ul className="mt-5 space-y-2.5 border-l-2 border-emerald-brand pl-5 text-sm leading-relaxed text-slate-ink">
                       {section.bullets.map((bullet) => (
                         <li key={bullet}>{bullet}</li>
                       ))}
@@ -140,14 +142,14 @@ export default async function InsightArticlePage({
                 </section>
               ))}
 
-              <div className="border-t border-white/10 pt-6">
+              <div className="border-t border-line pt-6">
                 <ShareArticleActions title={article.title} url={articleUrl} />
               </div>
             </div>
 
             {relatedArticles.length > 0 && (
               <div className="mt-14">
-                <h2 className="font-display text-2xl font-bold text-white">
+                <h2 className="font-display text-2xl font-bold text-slate-ink">
                   Related Articles
                 </h2>
                 <div className="mt-6 grid gap-6 md:grid-cols-2">
@@ -155,16 +157,16 @@ export default async function InsightArticlePage({
                     <Link
                       key={rel.slug}
                       href={`/insights/${rel.slug}`}
-                      className="group border border-white/10 bg-ink-surface p-6 transition-colors hover:border-lime"
+                      className="group rounded-2xl border border-line bg-white p-6 shadow-xs transition-colors hover:border-emerald-brand"
                     >
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-lime">
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-brand">
                         {rel.category} &bull;{" "}
                         {formatReadingTime(rel.readingTimeMinutes)}
                       </span>
-                      <h3 className="mt-2 font-display text-lg font-bold text-white group-hover:text-lime">
+                      <h3 className="mt-2 font-display text-lg font-bold text-slate-ink group-hover:text-emerald-brand">
                         {rel.title}
                       </h3>
-                      <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-white">
+                      <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-slate-ink">
                         Read Article
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>

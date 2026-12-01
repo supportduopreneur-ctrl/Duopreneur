@@ -85,7 +85,9 @@ const optionalAddons = [
 ] as const;
 
 export function ScopeEstimator() {
-  const [kind, setKind] = useState<ProjectKind>("Full-Stack Web Application Development");
+  const [kind, setKind] = useState<ProjectKind>(
+    "Full-Stack Web Application Development"
+  );
   const [scope, setScope] = useState<BuildScope>("mvp");
   const [addons, setAddons] = useState<string[]>(["uiux"]);
 
@@ -130,14 +132,14 @@ export function ScopeEstimator() {
   }, [kind, scope, addons]);
 
   return (
-    <div className="border border-white/15 bg-ink-surface p-6 sm:p-8 lg:p-10">
+    <div className="rounded-2xl border border-line bg-white p-6 shadow-[0_20px_50px_-24px_rgba(30,44,51,0.1)] sm:p-8 lg:p-10">
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="space-y-7 lg:col-span-7">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-lime">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-emerald-brand">
               Interactive Scope Estimator
             </p>
-            <h2 className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
+            <h2 className="mt-2 font-display text-2xl font-bold text-slate-ink sm:text-3xl">
               Plan Your Build Timeline in 15 Seconds
             </h2>
             <p className="mt-2 text-sm text-muted">
@@ -146,9 +148,8 @@ export function ScopeEstimator() {
             </p>
           </div>
 
-          {/* Step 1: Project Type */}
           <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-white/80">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-ink">
               1. Product Type
             </p>
             <div className="mt-2.5 flex flex-wrap gap-2">
@@ -161,10 +162,10 @@ export function ScopeEstimator() {
                     aria-pressed={active}
                     onClick={() => setKind(item.id)}
                     className={cn(
-                      "min-h-10 border px-3.5 py-2 text-xs font-semibold transition-colors",
+                      "min-h-10 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors",
                       active
-                        ? "border-lime bg-lime text-ink"
-                        : "border-white/15 bg-ink text-white/85 hover:border-lime/50"
+                        ? "border-emerald-brand bg-emerald-brand text-white"
+                        : "border-line bg-surface text-slate-ink hover:border-emerald-brand/60"
                     )}
                   >
                     {item.label}
@@ -174,9 +175,8 @@ export function ScopeEstimator() {
             </div>
           </div>
 
-          {/* Step 2: Complexity */}
           <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-white/80">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-ink">
               2. Build Depth
             </p>
             <div className="mt-2.5 grid gap-2.5 sm:grid-cols-3">
@@ -189,10 +189,10 @@ export function ScopeEstimator() {
                     aria-pressed={active}
                     onClick={() => setScope(level.id)}
                     className={cn(
-                      "border p-3 text-left text-xs font-semibold transition-colors",
+                      "rounded-lg border p-3 text-left text-xs font-semibold transition-colors",
                       active
-                        ? "border-blue bg-blue/20 text-white"
-                        : "border-white/15 bg-ink text-white/80 hover:border-white/35"
+                        ? "border-emerald-brand bg-elevated text-emerald-deep"
+                        : "border-line bg-surface text-slate-ink hover:border-emerald-brand/40"
                     )}
                   >
                     {level.label}
@@ -202,9 +202,8 @@ export function ScopeEstimator() {
             </div>
           </div>
 
-          {/* Step 3: Optional Modules */}
           <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-white/80">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-ink">
               3. Optional Modules
             </p>
             <div className="mt-2.5 flex flex-wrap gap-2">
@@ -217,10 +216,10 @@ export function ScopeEstimator() {
                     aria-pressed={active}
                     onClick={() => toggleAddon(addon.id)}
                     className={cn(
-                      "min-h-10 border px-3.5 py-2 text-xs font-medium transition-colors",
+                      "min-h-10 rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors",
                       active
-                        ? "border-lime/70 bg-lime/15 text-lime"
-                        : "border-white/15 bg-ink text-muted hover:text-white"
+                        ? "border-emerald-brand bg-elevated font-semibold text-emerald-deep"
+                        : "border-line bg-surface text-muted hover:text-slate-ink"
                     )}
                   >
                     {active ? "✓ " : "+ "}
@@ -232,11 +231,10 @@ export function ScopeEstimator() {
           </div>
         </div>
 
-        {/* Live Output Panel */}
-        <div className="flex flex-col justify-between border border-white/15 bg-ink p-6 lg:col-span-5">
+        <div className="flex flex-col justify-between rounded-xl border border-line bg-surface p-6 lg:col-span-5">
           <div>
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-lime">
+            <div className="flex items-center justify-between border-b border-line pb-3">
+              <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-emerald-brand">
                 <Layers className="h-4 w-4" aria-hidden="true" />
                 Indicative Delivery Plan
               </span>
@@ -246,26 +244,28 @@ export function ScopeEstimator() {
               <p className="font-mono text-xs text-muted">
                 Estimated Delivery Window
               </p>
-              <p className="mt-1 font-display text-4xl font-bold text-white">
+              <p className="mt-1 font-display text-4xl font-bold text-slate-ink">
                 {estimate.minWeeks}–{estimate.maxWeeks}{" "}
-                <span className="text-xl font-medium text-lime">Weeks</span>
+                <span className="text-xl font-semibold text-emerald-brand">
+                  Weeks
+                </span>
               </p>
               <p className="mt-2 text-xs leading-relaxed text-muted">
                 {estimate.selectedKind.summary}
               </p>
             </div>
 
-            <div className="mt-6 space-y-3 border-t border-white/10 pt-4 text-xs">
+            <div className="mt-6 space-y-3 border-t border-line pt-4 text-xs">
               <div>
-                <span className="font-mono uppercase text-blue">
+                <span className="font-mono font-semibold uppercase text-emerald-deep">
                   Recommended Pod
                 </span>
-                <p className="mt-0.5 font-medium text-white">
+                <p className="mt-0.5 font-medium text-slate-ink">
                   {estimate.selectedScope.team}
                 </p>
               </div>
               <div>
-                <span className="font-mono uppercase text-blue">
+                <span className="font-mono font-semibold uppercase text-emerald-deep">
                   Milestone Cadence
                 </span>
                 <p className="mt-0.5 text-muted">
@@ -276,21 +276,24 @@ export function ScopeEstimator() {
             </div>
           </div>
 
-          <div className="mt-6 space-y-2.5 border-t border-white/10 pt-5">
+          <div className="mt-6 space-y-2.5 border-t border-line pt-5">
             <Link
               href={`/start-a-project?service=${encodeURIComponent(
                 kind
               )}&notes=${encodeURIComponent(estimate.briefNotes)}`}
-              className="flex w-full items-center justify-center gap-2 bg-lime px-5 py-3 text-sm font-semibold text-ink hover:bg-white"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-brand px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-deep"
             >
               <span>Pre-Fill Project Brief</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/schedule-call"
-              className="flex w-full items-center justify-center gap-2 border border-white/20 px-5 py-3 text-sm font-medium text-white hover:border-lime hover:text-lime"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-line bg-white px-5 py-3 text-sm font-semibold text-slate-ink hover:border-emerald-brand hover:text-emerald-brand"
             >
-              <Calendar className="h-4 w-4" aria-hidden="true" />
+              <Calendar
+                className="h-4 w-4 text-emerald-brand"
+                aria-hidden="true"
+              />
               <span>Book a 30-Min Discovery Call</span>
             </Link>
           </div>

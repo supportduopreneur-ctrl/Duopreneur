@@ -23,13 +23,13 @@ export default function ContactPage() {
 
   return (
     <>
-      <section className="relative border-b border-white/10 bg-ink pb-16 pt-16 text-white sm:pb-20 sm:pt-20">
-        <div className="bg-grid-dark absolute inset-0" aria-hidden="true" />
+      <section className="relative border-b border-line bg-canvas bg-hero-glow pb-16 pt-16 text-slate-ink sm:pb-20 sm:pt-20">
+        <div className="bg-grid-light absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-lime">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-emerald-brand">
             Contact &amp; Project Enquiry
           </p>
-          <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold tracking-tight text-slate-ink sm:text-5xl">
             Let&rsquo;s Discuss What You&rsquo;re Building
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
@@ -40,7 +40,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-ink py-16 text-white sm:py-20">
+      <section className="bg-surface py-16 text-slate-ink sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">
@@ -48,12 +48,15 @@ export default function ContactPage() {
             </div>
 
             <aside id="direct-channels" className="space-y-6 lg:col-span-4">
-              <div className="border border-lime/30 bg-ink-elevated p-6">
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-lime">
+              <div className="rounded-2xl border border-emerald-brand/30 bg-elevated p-6">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-emerald-deep">
                   Live Consultation
                 </p>
-                <h2 className="mt-3 flex items-center gap-2 font-display text-xl font-bold text-white">
-                  <Calendar className="h-5 w-5 text-lime" aria-hidden="true" />
+                <h2 className="mt-3 flex items-center gap-2 font-display text-xl font-bold text-slate-ink">
+                  <Calendar
+                    className="h-5 w-5 text-emerald-brand"
+                    aria-hidden="true"
+                  />
                   <span>Schedule a Discovery Call</span>
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -63,27 +66,30 @@ export default function ContactPage() {
                 </p>
                 <Link
                   href="/schedule-call"
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 bg-lime px-4 py-3 text-sm font-semibold text-ink hover:bg-white"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-brand px-4 py-3 text-sm font-semibold text-white hover:bg-emerald-deep"
                 >
                   <span>Book a Call Slot</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
 
-              <div className="border border-white/10 bg-ink-surface p-6">
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-blue">
+              <div className="rounded-2xl border border-line bg-white p-6 shadow-xs">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-cobalt">
                   Direct Channels
                 </p>
                 <div className="mt-5 space-y-4">
-                  <div className="border-b border-white/10 pb-4">
+                  <div className="border-b border-line pb-4">
                     <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted">
-                      <Mail className="h-4 w-4 text-lime" aria-hidden="true" />
+                      <Mail
+                        className="h-4 w-4 text-emerald-brand"
+                        aria-hidden="true"
+                      />
                       Business Email
                     </p>
                     {brandConfig.contact.email ? (
                       <a
                         href={emailHref}
-                        className="mt-1.5 block font-display text-base font-bold text-white hover:text-lime"
+                        className="mt-1.5 block font-display text-base font-bold text-slate-ink hover:text-emerald-brand"
                       >
                         {brandConfig.contact.email}
                       </a>
@@ -95,10 +101,10 @@ export default function ContactPage() {
                     )}
                   </div>
 
-                  <div className="border-b border-white/10 pb-4">
+                  <div className="border-b border-line pb-4">
                     <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted">
                       <MessageCircle
-                        className="h-4 w-4 text-lime"
+                        className="h-4 w-4 text-emerald-brand"
                         aria-hidden="true"
                       />
                       WhatsApp
@@ -108,7 +114,7 @@ export default function ContactPage() {
                         href={whatsAppHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-2 inline-flex items-center gap-1.5 bg-lime px-4 py-2 text-xs font-semibold uppercase tracking-wider text-ink hover:bg-white"
+                        className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-emerald-brand px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white hover:bg-emerald-deep"
                       >
                         <span>Start WhatsApp Chat</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -116,7 +122,7 @@ export default function ContactPage() {
                     ) : (
                       <p className="mt-1.5 text-sm text-muted">
                         WhatsApp number pending configuration in{" "}
-                        <code className="text-white/90">brand.ts</code>. Leave
+                        <code className="text-slate-ink">brand.ts</code>. Leave
                         your phone number in the form for a WhatsApp callback.
                       </p>
                     )}
@@ -126,12 +132,12 @@ export default function ContactPage() {
                     <div>
                       <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted">
                         <MapPin
-                          className="h-4 w-4 text-blue"
+                          className="h-4 w-4 text-emerald-brand"
                           aria-hidden="true"
                         />
                         Location
                       </p>
-                      <p className="mt-1.5 text-sm font-medium text-white">
+                      <p className="mt-1.5 text-sm font-medium text-slate-ink">
                         {brandConfig.contact.location}
                       </p>
                     </div>
@@ -149,7 +155,7 @@ export default function ContactPage() {
                             href={s.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 border border-white/15 px-3 py-1.5 text-xs font-semibold text-white hover:border-lime hover:text-lime"
+                            className="inline-flex items-center gap-1 rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-slate-ink hover:border-emerald-brand hover:text-emerald-brand"
                           >
                             <span>{s.label}</span>
                             <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -161,11 +167,11 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="border border-white/10 bg-ink-surface p-6 text-white">
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-blue">
+              <div className="rounded-2xl border border-line bg-white p-6 shadow-xs">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-emerald-brand">
                   Need Structured Scoping?
                 </p>
-                <h2 className="mt-3 font-display text-xl font-bold text-white">
+                <h2 className="mt-3 font-display text-xl font-bold text-slate-ink">
                   Guided 5-Step Project Brief
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -174,7 +180,7 @@ export default function ContactPage() {
                 </p>
                 <Link
                   href="/start-a-project"
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 border border-white/20 px-4 py-3 text-sm font-semibold text-white hover:border-lime hover:text-lime"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 py-3 text-sm font-semibold text-slate-ink hover:border-emerald-brand hover:text-emerald-brand"
                 >
                   <span>Launch Project Planner</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

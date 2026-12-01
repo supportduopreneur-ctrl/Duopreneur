@@ -14,13 +14,13 @@ export const metadata: Metadata = {
 export default function ProcessPage() {
   return (
     <>
-      <section className="relative border-b border-white/10 bg-ink pb-16 pt-16 text-white sm:pb-20 sm:pt-20">
-        <div className="bg-grid-dark absolute inset-0" aria-hidden="true" />
+      <section className="relative border-b border-line bg-canvas bg-hero-glow pb-16 pt-16 text-slate-ink sm:pb-20 sm:pt-20">
+        <div className="bg-grid-light absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-lime">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-emerald-brand">
             Execution Blueprint
           </p>
-          <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold tracking-tight text-slate-ink sm:text-5xl">
             A Transparent 7-Stage Process From Concept to Production
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
@@ -30,20 +30,20 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section className="bg-ink py-16 text-white sm:py-20">
+      <section className="bg-surface py-16 text-slate-ink sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <ol className="space-y-6">
             {processSteps.map((step) => (
               <li
                 key={step.number}
-                className="border border-white/10 bg-ink-surface p-6 sm:p-8"
+                className="rounded-2xl border border-line bg-white p-6 shadow-xs sm:p-8"
               >
                 <div className="grid gap-6 lg:grid-cols-12">
                   <div className="lg:col-span-5">
-                    <span className="font-mono text-sm font-bold text-lime">
+                    <span className="font-mono text-sm font-bold text-emerald-brand">
                       Phase {step.number}
                     </span>
-                    <h2 className="mt-2 font-display text-2xl font-bold text-white">
+                    <h2 className="mt-2 font-display text-2xl font-bold text-slate-ink">
                       {step.title}
                     </h2>
                     <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -51,29 +51,29 @@ export default function ProcessPage() {
                     </p>
                   </div>
 
-                  <div className="border-t border-white/10 pt-5 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-                    <p className="font-mono text-xs uppercase tracking-wider text-white">
+                  <div className="border-t border-line pt-5 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+                    <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-ink">
                       Key Deliverables
                     </p>
                     <ul className="mt-3 space-y-2">
                       {step.deliverables.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-2.5 text-sm text-white/90"
+                          className="flex items-start gap-2.5 text-sm text-slate-ink"
                         >
                           <Check
-                            className="mt-0.5 h-4 w-4 shrink-0 text-lime"
+                            className="mt-0.5 h-4 w-4 shrink-0 text-emerald-brand"
                             aria-hidden="true"
                           />
                           <span>{item}</span>
                         </li>
                       ))}
                     </ul>
-                    <div className="mt-5 border-t border-white/10 pt-4">
-                      <p className="font-mono text-[11px] uppercase tracking-wider text-blue">
+                    <div className="mt-5 border-t border-line pt-4">
+                      <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-cobalt">
                         Client Collaboration
                       </p>
-                      <p className="mt-1 text-sm text-white/85">
+                      <p className="mt-1 text-sm text-muted">
                         {step.clientInvolvement}
                       </p>
                     </div>
@@ -83,7 +83,7 @@ export default function ProcessPage() {
             ))}
           </ol>
 
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border border-lime/30 bg-ink-elevated p-8 text-white">
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-emerald-brand/30 bg-elevated p-8 text-slate-ink">
             <div>
               <h2 className="font-display text-2xl font-bold">
                 Ready for Phase 01: Discovery?
@@ -95,7 +95,7 @@ export default function ProcessPage() {
             </div>
             <Link
               href="/start-a-project"
-              className="inline-flex items-center gap-2 bg-lime px-5 py-3 text-sm font-semibold text-ink hover:bg-white"
+              className="inline-flex items-center gap-2 rounded-lg bg-emerald-brand px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-deep"
             >
               <span>Start a Project</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

@@ -40,13 +40,13 @@ const values = [
 export default function AboutPage() {
   return (
     <>
-      <section className="relative border-b border-white/10 bg-ink pb-16 pt-16 text-white sm:pb-20 sm:pt-20">
-        <div className="bg-grid-dark absolute inset-0" aria-hidden="true" />
+      <section className="relative border-b border-line bg-canvas bg-hero-glow pb-16 pt-16 text-slate-ink sm:pb-20 sm:pt-20">
+        <div className="bg-grid-light absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-lime">
-            About the Studio
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-emerald-brand">
+            About {brandConfig.name}
           </p>
-          <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold tracking-tight text-slate-ink sm:text-5xl">
             Independent engineers &amp; product designers building software that endures.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
@@ -55,14 +55,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-ink py-16 text-white sm:py-20">
+      <section className="bg-surface py-16 text-slate-ink sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-blue">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-emerald-brand">
                 Why We Started
               </p>
-              <h2 className="mt-3 font-display text-3xl font-bold text-white">
+              <h2 className="mt-3 font-display text-3xl font-bold text-slate-ink">
                 Bridging the gap between product vision and reliable execution.
               </h2>
               <div className="mt-5 space-y-4 text-base leading-relaxed text-muted">
@@ -73,29 +73,30 @@ export default function AboutPage() {
                   sales call.
                 </p>
                 <p>
-                  We founded {brandConfig.name} to offer a sharper alternative:
-                  direct collaboration with hands-on product designers and
-                  full-stack engineers who treat your codebase, deadlines, and
-                  user experience as their own craft.
+                  We founded {brandConfig.name} around a simple promise—
+                  <strong>{brandConfig.tagline}</strong>: direct collaboration
+                  with hands-on product designers and full-stack engineers who
+                  treat your codebase, deadlines, and user experience as their
+                  own craft.
                 </p>
               </div>
             </div>
 
             <div className="grid gap-6 lg:col-span-6">
-              <div className="border border-white/10 bg-ink-surface p-7">
-                <p className="font-mono text-xs uppercase tracking-wider text-lime">
+              <div className="rounded-2xl border border-line bg-white p-7 shadow-xs">
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-brand">
                   Our Mission
                 </p>
-                <p className="mt-3 font-display text-xl font-bold text-white">
+                <p className="mt-3 font-display text-xl font-bold text-slate-ink">
                   Help founders and organizations turn bold digital ideas into
                   clean, maintainable, high-impact software products.
                 </p>
               </div>
-              <div className="border border-blue/30 bg-ink-elevated p-7">
-                <p className="font-mono text-xs uppercase tracking-wider text-blue">
+              <div className="rounded-2xl border border-emerald-brand/30 bg-elevated p-7">
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-deep">
                   Our Vision
                 </p>
-                <p className="mt-3 font-display text-xl font-bold text-white">
+                <p className="mt-3 font-display text-xl font-bold text-slate-ink">
                   Set the benchmark for transparent, high-craft independent
                   software engineering partnerships.
                 </p>
@@ -103,11 +104,11 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="mt-20 border-t border-white/10 pt-14">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-lime">
+          <div className="mt-20 border-t border-line pt-14">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-emerald-brand">
               Core Principles
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold text-white">
+            <h2 className="mt-3 font-display text-3xl font-bold text-slate-ink">
               Our Values &amp; Approach to Engineering
             </h2>
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -116,10 +117,13 @@ export default function AboutPage() {
                 return (
                   <div
                     key={val.title}
-                    className="border border-white/10 bg-ink-surface p-6"
+                    className="rounded-xl border border-line bg-white p-6 shadow-xs"
                   >
-                    <Icon className="h-5 w-5 text-lime" aria-hidden="true" />
-                    <h3 className="mt-4 font-display text-lg font-bold text-white">
+                    <Icon
+                      className="h-5 w-5 text-emerald-brand"
+                      aria-hidden="true"
+                    />
+                    <h3 className="mt-4 font-display text-lg font-bold text-slate-ink">
                       {val.title}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -131,25 +135,25 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="mt-20 border border-dashed border-white/20 bg-ink-surface p-8 sm:p-10">
+          <div className="mt-20 rounded-2xl border border-dashed border-emerald-brand/35 bg-white p-8 sm:p-10">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div className="max-w-2xl">
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-blue">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-emerald-brand">
                   Leadership &amp; Engineering Team
                 </p>
-                <h2 className="mt-2 font-display text-2xl font-bold text-white">
+                <h2 className="mt-2 font-display text-2xl font-bold text-slate-ink">
                   Studio Team Profiles
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
                   Our multidisciplinary core spans UI/UX architecture, Next.js &amp;
                   TypeScript frontend engineering, Node.js API design, and cloud
-                  delivery. Individual partner bios and photos can be populated
-                  directly here once studio branding is finalized.
+                  delivery. Individual partner bios and photos can be added
+                  directly here whenever ready.
                 </p>
               </div>
               <Link
                 href="/process"
-                className="inline-flex shrink-0 items-center gap-2 bg-lime px-5 py-3 text-sm font-semibold text-ink hover:bg-white"
+                className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-emerald-brand px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-deep"
               >
                 <span>See How We Work</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

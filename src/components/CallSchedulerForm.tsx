@@ -35,7 +35,6 @@ function getClientDates(): DateOption[] {
   if (cachedClientDates) return cachedClientDates;
   const results: DateOption[] = [];
   const cursor = new Date();
-  // Start from tomorrow so same-day scheduling conflicts are avoided
   cursor.setDate(cursor.getDate() + 1);
 
   while (results.length < 10) {
@@ -173,38 +172,38 @@ export function CallSchedulerForm() {
       <div
         role="status"
         aria-live="polite"
-        className="border border-lime/40 bg-ink-surface p-8 text-white sm:p-12"
+        className="rounded-2xl border border-emerald-brand/30 bg-white p-8 text-slate-ink shadow-xs sm:p-12"
       >
         <div className="flex items-start gap-4">
           <CheckCircle2
-            className="mt-1 h-7 w-7 shrink-0 text-lime"
+            className="mt-1 h-7 w-7 shrink-0 text-emerald-brand"
             aria-hidden="true"
           />
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-lime">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-emerald-brand">
               Discovery Call Booked
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold text-white">
+            <h2 className="mt-2 font-display text-3xl font-bold text-slate-ink">
               We&rsquo;re looking forward to speaking with you, {fullName}.
             </h2>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
               {confirmationMsg}
             </p>
             {bookingId && (
-              <p className="mt-4 inline-block border border-white/15 bg-ink px-3 py-1.5 font-mono text-xs text-lime">
+              <p className="mt-4 inline-block rounded-lg border border-line bg-surface px-3 py-1.5 font-mono text-xs font-semibold text-emerald-deep">
                 Booking Reference: {bookingId}
               </p>
             )}
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/work"
-                className="bg-lime px-5 py-3 text-sm font-semibold text-ink hover:bg-white"
+                className="rounded-lg bg-emerald-brand px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-deep"
               >
                 Explore Sample Case Studies
               </Link>
               <Link
                 href="/"
-                className="border border-white/20 px-5 py-3 text-sm font-semibold text-white hover:border-lime"
+                className="rounded-lg border border-line bg-surface px-5 py-3 text-sm font-semibold text-slate-ink hover:border-emerald-brand"
               >
                 Return Home
               </Link>
@@ -222,9 +221,8 @@ export function CallSchedulerForm() {
       onFocus={() => {
         if (mountTimeRef.current === null) mountTimeRef.current = Date.now();
       }}
-      className="border border-white/10 bg-ink-surface p-6 text-white sm:p-10"
+      className="rounded-2xl border border-line bg-white p-6 text-slate-ink shadow-xs sm:p-10"
     >
-      {/* Honeypot */}
       <div className="visually-hidden" aria-hidden="true">
         <label htmlFor="call-websiteUrl">Leave empty</label>
         <input
@@ -241,7 +239,7 @@ export function CallSchedulerForm() {
       {errorMsg && (
         <div
           role="alert"
-          className="mb-6 flex items-start gap-2.5 border border-red-400/40 bg-red-950/50 p-4 text-sm text-red-200"
+          className="mb-6 flex items-start gap-2.5 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-900"
         >
           <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
           <span>{errorMsg}</span>
@@ -249,10 +247,9 @@ export function CallSchedulerForm() {
       )}
 
       <div className="grid gap-10 lg:grid-cols-12">
-        {/* Left: Session Type, Date & Time Slot */}
         <div className="space-y-7 lg:col-span-7">
           <fieldset>
-            <legend className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-lime">
+            <legend className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-emerald-brand">
               <Video className="h-4 w-4" aria-hidden="true" />
               1. Select Session Type &amp; Format
             </legend>
@@ -262,10 +259,10 @@ export function CallSchedulerForm() {
                 <label
                   key={topic}
                   className={cn(
-                    "flex min-h-12 cursor-pointer items-center gap-3 border px-4 py-2.5 text-sm font-medium transition-colors",
+                    "flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors",
                     callTopic === topic
-                      ? "border-lime bg-lime/10 text-white"
-                      : "border-white/15 bg-ink text-white/85 hover:border-white/35"
+                      ? "border-emerald-brand bg-elevated text-emerald-deep"
+                      : "border-line bg-surface/60 text-slate-ink hover:border-emerald-brand/50"
                   )}
                 >
                   <input
@@ -274,7 +271,7 @@ export function CallSchedulerForm() {
                     value={topic}
                     checked={callTopic === topic}
                     onChange={() => setCallTopic(topic)}
-                    className="h-4 w-4 accent-lime"
+                    className="h-4 w-4 accent-[#0D8F76]"
                   />
                   <span>{topic}</span>
                 </label>
@@ -291,10 +288,10 @@ export function CallSchedulerForm() {
                     aria-pressed={active}
                     onClick={() => setCallFormat(format)}
                     className={cn(
-                      "min-h-10 border px-3.5 py-2 text-xs font-semibold transition-colors",
+                      "min-h-10 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors",
                       active
-                        ? "border-blue bg-blue text-white"
-                        : "border-white/15 bg-ink text-muted hover:text-white"
+                        ? "border-cobalt bg-cobalt text-white"
+                        : "border-line bg-surface text-slate-ink hover:border-cobalt"
                     )}
                   >
                     {format}
@@ -304,9 +301,8 @@ export function CallSchedulerForm() {
             </div>
           </fieldset>
 
-          {/* Date Picker */}
           <div>
-            <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-lime">
+            <p className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-emerald-brand">
               <Calendar className="h-4 w-4" aria-hidden="true" />
               2. Pick a Business Day
             </p>
@@ -320,16 +316,16 @@ export function CallSchedulerForm() {
                     aria-pressed={active}
                     onClick={() => setSelectedDate(d.iso)}
                     className={cn(
-                      "border p-3 text-left transition-colors",
+                      "rounded-xl border p-3 text-left transition-colors",
                       active
-                        ? "border-lime bg-lime text-ink"
-                        : "border-white/15 bg-ink text-white hover:border-lime/50"
+                        ? "border-emerald-brand bg-emerald-brand text-white"
+                        : "border-line bg-surface text-slate-ink hover:border-emerald-brand/50"
                     )}
                   >
                     <span
                       className={cn(
                         "block font-mono text-[10px] uppercase",
-                        active ? "text-ink/80" : "text-muted"
+                        active ? "text-white/85" : "text-muted"
                       )}
                     >
                       {d.weekday}
@@ -343,15 +339,14 @@ export function CallSchedulerForm() {
             </div>
           </div>
 
-          {/* Time Slots */}
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-lime">
+              <p className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-emerald-brand">
                 <Clock className="h-4 w-4" aria-hidden="true" />
                 3. Select Preferred Time
               </p>
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted">
-                <Globe className="h-3.5 w-3.5 text-blue" aria-hidden="true" />
+                <Globe className="h-3.5 w-3.5 text-cobalt" aria-hidden="true" />
                 {detectedTimezone}
               </span>
             </div>
@@ -366,10 +361,10 @@ export function CallSchedulerForm() {
                     aria-pressed={active}
                     onClick={() => setSelectedSlot(slot)}
                     className={cn(
-                      "min-h-11 border px-3 py-2 font-mono text-xs font-semibold transition-colors",
+                      "min-h-11 rounded-lg border px-3 py-2 font-mono text-xs font-semibold transition-colors",
                       active
-                        ? "border-lime bg-lime/15 text-lime"
-                        : "border-white/15 bg-ink text-white/85 hover:border-white/35"
+                        ? "border-emerald-brand bg-elevated text-emerald-deep"
+                        : "border-line bg-surface text-slate-ink hover:border-emerald-brand/50"
                     )}
                   >
                     {slot}
@@ -380,9 +375,8 @@ export function CallSchedulerForm() {
           </div>
         </div>
 
-        {/* Right: Contact Details & Agenda */}
-        <div className="space-y-4 border-t border-white/10 pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-lime">
+        <div className="space-y-4 border-t border-line pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-emerald-brand">
             4. Your Details
           </p>
 
@@ -398,7 +392,7 @@ export function CallSchedulerForm() {
               autoComplete="name"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="field-control border border-white/20 bg-ink px-3.5 text-white"
+              className="field-control rounded-lg border border-line bg-surface/60 px-3.5 text-slate-ink"
             />
           </div>
 
@@ -417,7 +411,7 @@ export function CallSchedulerForm() {
               spellCheck={false}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="field-control border border-white/20 bg-ink px-3.5 text-white"
+              className="field-control rounded-lg border border-line bg-surface/60 px-3.5 text-slate-ink"
             />
           </div>
 
@@ -435,7 +429,7 @@ export function CallSchedulerForm() {
                 autoComplete="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="field-control border border-white/20 bg-ink px-3.5 text-white"
+                className="field-control rounded-lg border border-line bg-surface/60 px-3.5 text-slate-ink"
               />
             </div>
 
@@ -451,7 +445,7 @@ export function CallSchedulerForm() {
                 autoComplete="organization"
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
-                className="field-control border border-white/20 bg-ink px-3.5 text-white"
+                className="field-control rounded-lg border border-line bg-surface/60 px-3.5 text-slate-ink"
               />
             </div>
           </div>
@@ -468,14 +462,14 @@ export function CallSchedulerForm() {
               value={agendaNotes}
               onChange={(e) => setAgendaNotes(e.target.value)}
               placeholder="Brief summary of your product idea, timeline, or technical questions..."
-              className="field-control min-h-[100px] border border-white/20 bg-ink p-3.5 text-sm text-white placeholder:text-muted"
+              className="field-control min-h-[100px] rounded-lg border border-line bg-surface/60 p-3.5 text-sm text-slate-ink placeholder:text-muted"
             />
           </div>
 
           <button
             type="submit"
             disabled={status === "submitting" || !effectiveDate}
-            className="mt-2 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-lime px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-2 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-emerald-brand px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-deep disabled:cursor-not-allowed disabled:opacity-60"
           >
             {status === "submitting" ? (
               <>

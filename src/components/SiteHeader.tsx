@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { brandConfig } from "@/config/brand";
 import { homeServices } from "@/data/services";
-import { BrandMark } from "@/components/BrandMark";
+import { BrandMark, BrandWordmark } from "@/components/BrandMark";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { cn } from "@/lib/utils";
 
@@ -47,14 +47,13 @@ export function SiteHeader() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 16);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close desktop dropdown on outside click or Escape
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
@@ -86,7 +85,6 @@ export function SiteHeader() {
     };
   }, [servicesOpen, mobileOpen]);
 
-  // Lock body scroll and move focus when mobile drawer opens
   useEffect(() => {
     if (mobileOpen) {
       document.body.style.overflow = "hidden";
@@ -107,15 +105,15 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full transition-colors duration-300",
+        "sticky top-0 z-50 w-full transition-all duration-200",
         scrolled
-          ? "border-b border-white/10 bg-ink/95 backdrop-blur-md"
-          : "border-b border-white/5 bg-ink"
+          ? "border-b border-line bg-white/95 shadow-sm backdrop-blur-md"
+          : "border-b border-line/70 bg-white"
       )}
     >
       <a
         href="#main-content"
-        className="visually-hidden fixed left-4 top-4 z-[100] rounded bg-lime px-4 py-2 text-sm font-semibold text-ink shadow-lg"
+        className="visually-hidden fixed left-4 top-4 z-[100] rounded-lg bg-emerald-brand px-4 py-2 text-sm font-semibold text-white shadow-lg"
       >
         Skip to main content
       </a>
@@ -123,15 +121,14 @@ export function SiteHeader() {
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="group flex items-center gap-3 text-white transition-opacity hover:opacity-90"
+          prefetch={true}
+          className="group flex items-center gap-3 transition-opacity hover:opacity-90"
         >
           <BrandMark />
           <div className="flex flex-col">
-            <span className="font-display text-lg font-bold tracking-tight text-white">
-              {brandConfig.name}
-            </span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-              Software Studio
+            <BrandWordmark className="text-lg leading-none" />
+            <span className="mt-1 font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-muted">
+              {brandConfig.tagline}
             </span>
           </div>
         </Link>
@@ -140,12 +137,13 @@ export function SiteHeader() {
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           <Link
             href="/"
+            prefetch={true}
             aria-current={isActive("/") ? "page" : undefined}
             className={cn(
-              "px-3.5 py-2 text-sm font-medium transition-colors",
+              "rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
               isActive("/")
-                ? "text-lime"
-                : "text-white/80 hover:text-white"
+                ? "bg-elevated font-semibold text-emerald-deep"
+                : "text-slate-ink/80 hover:bg-surface hover:text-emerald-brand"
             )}
           >
             Home
@@ -165,10 +163,10 @@ export function SiteHeader() {
               aria-controls="services-desktop-menu"
               onClick={() => setServicesOpen((prev) => !prev)}
               className={cn(
-                "inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium transition-colors",
+                "inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
                 isActive("/services")
-                  ? "text-lime"
-                  : "text-white/80 hover:text-white"
+                  ? "bg-elevated font-semibold text-emerald-deep"
+                  : "text-slate-ink/80 hover:bg-surface hover:text-emerald-brand"
               )}
             >
               <span>Services</span>
@@ -186,10 +184,10 @@ export function SiteHeader() {
                 id="services-desktop-menu"
                 className="absolute left-1/2 top-full w-[640px] -translate-x-1/2 pt-2"
               >
-                <div className="border border-white/15 bg-ink-surface p-5 shadow-2xl">
-                  <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-3">
+                <div className="rounded-2xl border border-line bg-white p-5 shadow-2xl">
+                  <div className="mb-3 flex items-center justify-between border-b border-line pb-3">
                     <div>
-                      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-lime">
+                      <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-brand">
                         Engineering Capabilities
                       </p>
                       <p className="text-xs text-muted">
@@ -198,7 +196,8 @@ export function SiteHeader() {
                     </div>
                     <Link
                       href="/services"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-lime hover:underline"
+                      prefetch={true}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-deep hover:underline"
                     >
                       All Services
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -210,13 +209,14 @@ export function SiteHeader() {
                       <Link
                         key={service.slug}
                         href={`/services/${service.slug}`}
-                        className="group flex items-start gap-3 border border-transparent p-2.5 transition-colors hover:border-white/10 hover:bg-ink-elevated"
+                        prefetch={true}
+                        className="group flex items-start gap-3 rounded-xl border border-transparent p-2.5 transition-colors hover:border-line hover:bg-surface"
                       >
-                        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center border border-white/10 bg-ink text-lime transition-colors group-hover:border-lime/40">
+                        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-emerald-brand transition-colors group-hover:border-emerald-brand/40 group-hover:bg-white">
                           <ServiceIcon icon={service.icon} className="h-4 w-4" />
                         </span>
                         <span className="min-w-0">
-                          <span className="block text-sm font-medium text-white group-hover:text-lime">
+                          <span className="block text-sm font-semibold text-slate-ink group-hover:text-emerald-brand">
                             {service.shortTitle}
                           </span>
                           <span className="line-clamp-1 block text-xs text-muted">
@@ -238,10 +238,10 @@ export function SiteHeader() {
               prefetch={true}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(
-                "px-3.5 py-2 text-sm font-medium transition-colors",
+                "rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
                 isActive(item.href)
-                  ? "text-lime"
-                  : "text-white/80 hover:text-white"
+                  ? "bg-elevated font-semibold text-emerald-deep"
+                  : "text-slate-ink/80 hover:bg-surface hover:text-emerald-brand"
               )}
             >
               {item.label}
@@ -253,14 +253,14 @@ export function SiteHeader() {
           <Link
             href="/schedule-call"
             prefetch={true}
-            className="hidden items-center gap-1.5 border border-white/20 px-3.5 py-2.5 text-xs font-semibold text-white transition-colors hover:border-lime hover:text-lime xl:inline-flex"
+            className="hidden items-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 py-2.5 text-xs font-semibold text-slate-ink transition-colors hover:border-emerald-brand hover:text-emerald-brand xl:inline-flex"
           >
             <span>Book a Call</span>
           </Link>
           <Link
             href="/start-a-project"
             prefetch={true}
-            className="hidden items-center gap-2 border border-lime bg-lime px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-white hover:border-white sm:inline-flex"
+            className="hidden items-center gap-2 rounded-lg bg-emerald-brand px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-deep sm:inline-flex"
           >
             <span>Start a Project</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -272,7 +272,7 @@ export function SiteHeader() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             onClick={() => setMobileOpen(true)}
-            className="inline-flex h-11 w-11 items-center justify-center border border-white/15 text-white transition-colors hover:border-lime hover:text-lime lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line text-slate-ink transition-colors hover:border-emerald-brand hover:text-emerald-brand lg:hidden"
           >
             <Menu className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -286,25 +286,23 @@ export function SiteHeader() {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className="fixed inset-0 z-50 flex flex-col bg-ink lg:hidden"
+          className="fixed inset-0 z-50 flex flex-col bg-white lg:hidden"
         >
-          <div className="flex h-20 items-center justify-between border-b border-white/10 px-4 sm:px-6">
+          <div className="flex h-20 items-center justify-between border-b border-line px-4 sm:px-6">
             <Link
               href="/"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-3 text-white"
+              className="flex items-center gap-3"
             >
               <BrandMark />
-              <span className="font-display text-lg font-bold">
-                {brandConfig.name}
-              </span>
+              <BrandWordmark />
             </Link>
             <button
               ref={mobileCloseRef}
               type="button"
               aria-label="Close navigation menu"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex h-11 w-11 items-center justify-center border border-white/15 text-white hover:border-lime hover:text-lime"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line text-slate-ink hover:border-emerald-brand"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -319,22 +317,24 @@ export function SiteHeader() {
                 <Link
                   href="/"
                   className={cn(
-                    "block border-b border-white/10 py-3.5 font-display text-xl font-medium",
-                    isActive("/") ? "text-lime" : "text-white"
+                    "block border-b border-line py-3.5 font-display text-xl font-medium",
+                    isActive("/") ? "text-emerald-brand" : "text-slate-ink"
                   )}
                 >
                   Home
                 </Link>
               </li>
 
-              <li className="border-b border-white/10 py-2">
+              <li className="border-b border-line py-2">
                 <button
                   type="button"
                   aria-expanded={mobileServicesOpen}
                   onClick={() => setMobileServicesOpen((prev) => !prev)}
                   className={cn(
                     "flex w-full items-center justify-between py-2 font-display text-xl font-medium",
-                    isActive("/services") ? "text-lime" : "text-white"
+                    isActive("/services")
+                      ? "text-emerald-brand"
+                      : "text-slate-ink"
                   )}
                 >
                   <span>Services</span>
@@ -350,7 +350,7 @@ export function SiteHeader() {
                   <div className="mt-2 space-y-1 pb-2 pl-3">
                     <Link
                       href="/services"
-                      className="block py-2 text-sm font-semibold text-lime"
+                      className="block py-2 text-sm font-semibold text-emerald-brand"
                     >
                       All Services Overview
                     </Link>
@@ -358,7 +358,7 @@ export function SiteHeader() {
                       <Link
                         key={service.slug}
                         href={`/services/${service.slug}`}
-                        className="block py-2 text-sm text-white/80 hover:text-white"
+                        className="block py-2 text-sm text-muted hover:text-slate-ink"
                       >
                         {service.shortTitle}
                       </Link>
@@ -372,8 +372,10 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     className={cn(
-                      "block border-b border-white/10 py-3.5 font-display text-xl font-medium",
-                      isActive(item.href) ? "text-lime" : "text-white"
+                      "block border-b border-line py-3.5 font-display text-xl font-medium",
+                      isActive(item.href)
+                        ? "text-emerald-brand"
+                        : "text-slate-ink"
                     )}
                   >
                     {item.label}
@@ -385,14 +387,14 @@ export function SiteHeader() {
             <div className="mt-8 space-y-3">
               <Link
                 href="/start-a-project"
-                className="flex w-full items-center justify-center gap-2 bg-lime px-5 py-3.5 text-base font-semibold text-ink"
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-brand px-5 py-3.5 text-base font-semibold text-white"
               >
                 <span>Start a Project</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/schedule-call"
-                className="flex w-full items-center justify-center gap-2 border border-white/20 px-5 py-3.5 text-base font-semibold text-white"
+                className="flex w-full items-center justify-center gap-2 rounded-lg border border-line bg-surface px-5 py-3.5 text-base font-semibold text-slate-ink"
               >
                 <span>Schedule a Call</span>
               </Link>

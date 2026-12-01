@@ -26,7 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: brandConfig.colors.midnightInk,
+  themeColor: brandConfig.colors.canvas,
   width: "device-width",
   initialScale: 1,
 };
@@ -34,7 +34,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(brandConfig.siteUrl),
   title: {
-    default: `${brandConfig.name} — Custom Software, Web & AI Engineering Studio`,
+    default: `${brandConfig.name} — ${brandConfig.tagline}`,
     template: `%s | ${brandConfig.name}`,
   },
   description: brandConfig.description,
@@ -46,12 +46,12 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: brandConfig.siteUrl,
     siteName: brandConfig.name,
-    title: `${brandConfig.name} — Custom Software, Web & AI Engineering Studio`,
+    title: `${brandConfig.name} — ${brandConfig.tagline}`,
     description: brandConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${brandConfig.name} — Custom Software, Web & AI Engineering Studio`,
+    title: `${brandConfig.name} — ${brandConfig.tagline}`,
     description: brandConfig.description,
   },
   verification: brandConfig.analytics.googleSiteVerification
@@ -65,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: brandConfig.legalName,
+    slogan: brandConfig.tagline,
     url: brandConfig.siteUrl,
     description: brandConfig.description,
     ...(brandConfig.contact.email ? { email: brandConfig.contact.email } : {}),
@@ -76,7 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-ink font-sans text-white">
+      <body className="flex min-h-full flex-col bg-canvas font-sans text-slate-ink">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}

@@ -10,21 +10,21 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <section className="bg-ink py-16 text-white sm:py-20">
+    <section className="bg-surface py-16 text-slate-ink sm:py-20">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-lime">
+        <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-emerald-brand">
           Legal Documentation
         </p>
-        <h1 className="mt-3 font-display text-4xl font-bold text-white">
+        <h1 className="mt-3 font-display text-4xl font-bold text-slate-ink">
           Privacy Policy
         </h1>
         <p className="mt-2 font-mono text-xs text-muted">
           Effective for {brandConfig.legalName}
         </p>
 
-        <div className="mt-8 space-y-8 border border-white/10 bg-ink-surface p-7 text-sm leading-relaxed text-muted sm:p-10">
+        <div className="mt-8 space-y-8 rounded-2xl border border-line bg-white p-7 text-sm leading-relaxed text-muted shadow-xs sm:p-10">
           <section>
-            <h2 className="font-display text-xl font-bold text-white">
+            <h2 className="font-display text-xl font-bold text-slate-ink">
               1. Information We Collect
             </h2>
             <p className="mt-2">
@@ -37,7 +37,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-white">
+            <h2 className="font-display text-xl font-bold text-slate-ink">
               2. How We Use Submitted Data
             </h2>
             <p className="mt-2">
@@ -50,14 +50,17 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-white">
+            <h2 className="font-display text-xl font-bold text-slate-ink">
               3. Optional Analytics &amp; Consent
             </h2>
             <p className="mt-2">
               If Google Analytics 4 is enabled for this deployment, tracking
               scripts load only after you explicitly accept analytics cookies via
               our consent prompt. See our{" "}
-              <Link href="/cookie-policy" className="text-lime underline">
+              <Link
+                href="/cookie-policy"
+                className="text-emerald-brand underline"
+              >
                 Cookie Policy
               </Link>{" "}
               for details.
@@ -65,7 +68,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-bold text-white">
+            <h2 className="font-display text-xl font-bold text-slate-ink">
               4. Data Retention &amp; Requests
             </h2>
             <p className="mt-2">
@@ -73,7 +76,7 @@ export default function PrivacyPolicyPage() {
               necessary to respond to your request or manage an active client
               relationship. You may request access, correction, or deletion of
               your enquiry data at any time through our{" "}
-              <Link href="/contact" className="text-lime underline">
+              <Link href="/contact" className="text-emerald-brand underline">
                 Contact page
               </Link>
               .

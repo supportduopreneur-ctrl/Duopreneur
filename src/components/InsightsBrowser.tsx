@@ -3,10 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Clock } from "lucide-react";
-import {
-  insightCategories,
-  insightsArticles,
-} from "@/data/insights";
+import { insightCategories, insightsArticles } from "@/data/insights";
 import { cn, formatReadingTime } from "@/lib/utils";
 
 export function InsightsBrowser() {
@@ -22,7 +19,7 @@ export function InsightsBrowser() {
       <div
         role="group"
         aria-label="Filter articles by category"
-        className="flex flex-wrap gap-2 border-b border-white/10 pb-6"
+        className="flex flex-wrap gap-2 border-b border-line pb-6"
       >
         {insightCategories.map((cat) => {
           const active = selectedCategory === cat;
@@ -33,10 +30,10 @@ export function InsightsBrowser() {
               aria-pressed={active}
               onClick={() => setSelectedCategory(cat)}
               className={cn(
-                "min-h-11 border px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors",
+                "min-h-11 rounded-lg border px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors",
                 active
-                  ? "border-lime bg-lime text-ink"
-                  : "border-white/15 bg-ink-surface text-white/85 hover:border-lime/60"
+                  ? "border-emerald-brand bg-emerald-brand text-white"
+                  : "border-line bg-white text-slate-ink hover:border-emerald-brand"
               )}
             >
               {cat}
@@ -49,11 +46,11 @@ export function InsightsBrowser() {
         {filtered.map((article) => (
           <article
             key={article.slug}
-            className="flex flex-col justify-between border border-white/10 bg-ink-surface p-7 transition-colors hover:border-lime/45"
+            className="flex flex-col justify-between rounded-2xl border border-line bg-white p-7 shadow-xs transition-all hover:border-emerald-brand/50 hover:shadow-md"
           >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="border border-blue/40 bg-blue/15 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-white">
+                <span className="rounded-md border border-emerald-brand/25 bg-elevated px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-deep">
                   {article.category}
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-mono text-muted">
@@ -62,10 +59,10 @@ export function InsightsBrowser() {
                 </span>
               </div>
 
-              <h2 className="mt-4 font-display text-2xl font-bold leading-snug text-white">
+              <h2 className="mt-4 font-display text-2xl font-bold leading-snug text-slate-ink">
                 <Link
                   href={`/insights/${article.slug}`}
-                  className="hover:text-lime"
+                  className="hover:text-emerald-brand"
                 >
                   {article.title}
                 </Link>
@@ -76,9 +73,9 @@ export function InsightsBrowser() {
               </p>
             </div>
 
-            <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs">
+            <div className="mt-6 flex items-center justify-between border-t border-line pt-4 text-xs">
               <div>
-                <p className="font-semibold text-white">
+                <p className="font-semibold text-slate-ink">
                   {article.author.name}
                 </p>
                 <p className="text-muted">
@@ -90,7 +87,7 @@ export function InsightsBrowser() {
               </div>
               <Link
                 href={`/insights/${article.slug}`}
-                className="inline-flex items-center gap-1 font-semibold text-lime hover:underline"
+                className="inline-flex items-center gap-1 font-semibold text-emerald-brand hover:underline"
               >
                 <span>Read Article</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

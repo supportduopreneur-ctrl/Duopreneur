@@ -1,9 +1,8 @@
 /**
- * Centralized Brand & Agency Configuration
- * ----------------------------------------
- * Update this single file (and optional NEXT_PUBLIC_* environment variables)
- * to finalize the agency name, domain, contact channels, social links,
- * analytics IDs, and palette tokens across the entire website.
+ * Centralized Brand & Agency Configuration — Duopreneur
+ * -----------------------------------------------------
+ * Single source of truth for company identity, tagline,
+ * palette tokens, contact channels, social links, and analytics.
  */
 
 export interface SocialLink {
@@ -13,42 +12,35 @@ export interface SocialLink {
 }
 
 export const brandConfig = {
-  // Temporary professional placeholder until the final agency name is chosen
-  name: process.env.NEXT_PUBLIC_BRAND_NAME || "VektorCraft",
-  legalName: process.env.NEXT_PUBLIC_BRAND_LEGAL_NAME || "VektorCraft Digital Studio",
-  isPlaceholderBrand: !process.env.NEXT_PUBLIC_BRAND_NAME,
-  shortMark: "VC",
-  tagline: "Precision software engineering for ambitious digital products.",
+  name: process.env.NEXT_PUBLIC_BRAND_NAME || "Duopreneur",
+  legalName: process.env.NEXT_PUBLIC_BRAND_LEGAL_NAME || "Duopreneur",
+  isPlaceholderBrand: false,
+  shortMark: "DP",
+  tagline: "Your Vision, Our Technology",
   description:
     "An independent software development studio helping businesses, startups, and founders design, engineer, and scale custom web, mobile, SaaS, and AI products.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
 
   colors: {
-    midnightInk: "#101820",
-    midnightSurface: "#16202B",
-    midnightElevated: "#1C2836",
-    electricLime: "#C7F36B",
-    warmOffWhite: "#F5F4EF",
-    warmSurface: "#ECEAE2",
-    digitalBlue: "#5B6CFF",
-    textLight: "#FFFFFF",
-    textDark: "#1B242B",
-    mutedText: "#9BA5AC",
-    mutedDark: "#53606B",
+    canvas: "#FFFFFF",
+    surface: "#F4F8F7",
+    elevated: "#EBF2F0",
+    slate: "#1E2C33",
+    emerald: "#0D8F76",
+    emeraldHover: "#09705C",
+    cobalt: "#2B59FF",
+    muted: "#52646E",
   },
 
   contact: {
-    // Configure via environment variables; empty strings avoid displaying fabricated info.
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
     whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "",
     whatsappPrefill:
-      "Hello! I would like to discuss a software development project.",
-    // Keep null until an office address / city is finalized
+      "Hello Duopreneur! I would like to discuss a software development project.",
     location: process.env.NEXT_PUBLIC_COMPANY_LOCATION || null,
     responseWindow: "Within 1 business day",
   },
 
-  // Populate finalized social URLs via env or directly here
   socials: [
     {
       id: "github",
@@ -79,7 +71,7 @@ export function getActiveSocials(): SocialLink[] {
 
 export function getContactEmailHref(): string {
   return brandConfig.contact.email
-    ? `mailto:${brandConfig.contact.email}?subject=${encodeURIComponent("Project Enquiry")}`
+    ? `mailto:${brandConfig.contact.email}?subject=${encodeURIComponent("Project Enquiry — Duopreneur")}`
     : "/contact";
 }
 

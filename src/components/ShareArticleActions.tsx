@@ -34,7 +34,7 @@ export function ShareArticleActions({ title, url }: ShareArticleActionsProps) {
         href={xShareUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="border border-white/15 bg-ink px-3 py-1.5 text-xs font-medium text-white hover:border-lime hover:text-lime"
+        className="rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-slate-ink hover:border-emerald-brand hover:text-emerald-brand"
       >
         X / Twitter
       </a>
@@ -42,18 +42,21 @@ export function ShareArticleActions({ title, url }: ShareArticleActionsProps) {
         href={linkedInShareUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="border border-white/15 bg-ink px-3 py-1.5 text-xs font-medium text-white hover:border-lime hover:text-lime"
+        className="rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-slate-ink hover:border-emerald-brand hover:text-emerald-brand"
       >
         LinkedIn
       </a>
       <button
         type="button"
         onClick={handleCopy}
-        className="inline-flex items-center gap-1.5 border border-white/15 bg-ink px-3 py-1.5 text-xs font-medium text-white hover:border-lime hover:text-lime"
+        className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-slate-ink hover:border-emerald-brand hover:text-emerald-brand"
       >
         {copied ? (
           <>
-            <Check className="h-3.5 w-3.5 text-lime" aria-hidden="true" />
+            <Check
+              className="h-3.5 w-3.5 text-emerald-brand"
+              aria-hidden="true"
+            />
             <span>Copied</span>
           </>
         ) : (

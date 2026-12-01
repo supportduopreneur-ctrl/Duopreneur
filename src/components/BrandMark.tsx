@@ -2,40 +2,49 @@ import { cn } from "@/lib/utils";
 
 interface BrandMarkProps {
   className?: string;
-  inverted?: boolean;
 }
 
-export function BrandMark({ className, inverted = false }: BrandMarkProps) {
+/**
+ * Vector recreation of the Duopreneur twin-peak interlocking bridge mark
+ * in Deep Slate (#2B3E47) and Signature Emerald (#0D8F76).
+ */
+export function BrandMark({ className }: BrandMarkProps) {
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 36 36"
+      viewBox="0 0 88 52"
       fill="none"
-      className={cn("h-9 w-9 shrink-0", className)}
+      className={cn("h-9 w-auto shrink-0", className)}
     >
-      <rect
-        x="1"
-        y="1"
-        width="34"
-        height="34"
-        rx="4"
-        className={inverted ? "stroke-ink/20 fill-ink" : "stroke-white/15 fill-ink-surface"}
-        strokeWidth="1.5"
-      />
+      {/* Left Slate Peak */}
       <path
-        d="M9 11L15.5 25L20 15.5"
-        stroke="#C7F36B"
-        strokeWidth="2.4"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
+        d="M8 44L30 8L43 29L36.5 31.5L30 20.5L18.5 39H26.5L22 44H8Z"
+        fill="#2B3E47"
       />
+      {/* Right Emerald Peak */}
       <path
-        d="M27 11H22.5C20.567 11 19 12.567 19 14.5V21.5C19 23.433 20.567 25 22.5 25H27"
-        stroke="#5B6CFF"
-        strokeWidth="2.4"
-        strokeLinecap="square"
+        d="M40 44L61 8L80 44H62.5L58 38.5H69L61 21L49.5 39H56.5L52.5 44H40Z"
+        fill="#0D8F76"
       />
-      <rect x="25" y="16.5" width="3" height="3" fill="#C7F36B" />
+      {/* Connecting Emerald Bridge Arc */}
+      <path
+        d="M17 34.5C29 19.5 55 18.5 70 33.5C57.5 25.5 31.5 26 17 34.5Z"
+        fill="#0D8F76"
+      />
     </svg>
+  );
+}
+
+export function BrandWordmark({ className }: { className?: string }) {
+  return (
+    <span
+      className={cn(
+        "font-display text-lg font-extrabold tracking-tight",
+        className
+      )}
+    >
+      <span className="text-[#2B3E47]">DUO</span>
+      <span className="text-[#0D8F76]">PRENEUR</span>
+    </span>
   );
 }

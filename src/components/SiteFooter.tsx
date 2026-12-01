@@ -6,7 +6,7 @@ import {
   getContactEmailHref,
   getWhatsAppHref,
 } from "@/config/brand";
-import { BrandMark } from "@/components/BrandMark";
+import { BrandMark, BrandWordmark } from "@/components/BrandMark";
 import { CurrentYear } from "@/components/CurrentYear";
 
 export function SiteFooter() {
@@ -16,11 +16,10 @@ export function SiteFooter() {
   const isExternalWhatsApp = whatsAppHref.startsWith("https://");
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-ink text-white">
-      {/* Subtle geometric accent strip */}
+    <footer className="relative overflow-hidden border-t border-line bg-surface text-slate-ink">
       <div
         aria-hidden="true"
-        className="h-px w-full bg-gradient-to-r from-transparent via-lime/60 to-blue/60"
+        className="h-1 w-full bg-gradient-to-r from-[#2B3E47] via-[#0D8F76] to-[#2B59FF]"
       />
 
       <div className="mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 lg:px-8">
@@ -30,20 +29,15 @@ export function SiteFooter() {
             <Link href="/" className="inline-flex items-center gap-3">
               <BrandMark />
               <div>
-                <span className="block font-display text-lg font-bold text-white">
-                  {brandConfig.name}
-                </span>
-                <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                  Digital Product Engineering
+                <BrandWordmark className="block text-lg" />
+                <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                  {brandConfig.tagline}
                 </span>
               </div>
             </Link>
 
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
               {brandConfig.description}
-            </p>
-            <p className="mt-3 font-mono text-xs text-lime">
-              {brandConfig.tagline}
             </p>
 
             {activeSocials.length > 0 ? (
@@ -54,7 +48,7 @@ export function SiteFooter() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 border border-white/15 px-3 py-1.5 text-xs font-medium text-white/80 transition-colors hover:border-lime hover:text-lime"
+                    className="inline-flex items-center gap-1 rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-medium text-slate-ink transition-colors hover:border-emerald-brand hover:text-emerald-brand"
                   >
                     <span>{social.label}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -64,59 +58,59 @@ export function SiteFooter() {
             ) : (
               <p className="mt-5 font-mono text-[11px] text-muted">
                 Social channels configurable via{" "}
-                <code className="text-white/80">brand.ts</code>
+                <code className="text-slate-ink">brand.ts</code>
               </p>
             )}
           </div>
 
           {/* Column 2: Quick Links */}
           <div className="lg:col-span-2">
-            <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-muted">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-slate-ink">
               Quick Links
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/" className="text-white/80 hover:text-lime">
+                <Link href="/" className="text-muted hover:text-emerald-brand">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="text-white/80 hover:text-lime">
+                <Link href="/about" className="text-muted hover:text-emerald-brand">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="text-white/80 hover:text-lime">
+                <Link href="/services" className="text-muted hover:text-emerald-brand">
                   Services
                 </Link>
               </li>
               <li>
-                <Link href="/work" className="text-white/80 hover:text-lime">
+                <Link href="/work" className="text-muted hover:text-emerald-brand">
                   Portfolio
                 </Link>
               </li>
               <li>
-                <Link href="/process" className="text-white/80 hover:text-lime">
+                <Link href="/process" className="text-muted hover:text-emerald-brand">
                   Our Process
                 </Link>
               </li>
               <li>
-                <Link href="/insights" className="text-white/80 hover:text-lime">
+                <Link href="/insights" className="text-muted hover:text-emerald-brand">
                   Insights
                 </Link>
               </li>
               <li>
-                <Link href="/schedule-call" className="text-white/80 hover:text-lime">
+                <Link href="/schedule-call" className="text-muted hover:text-emerald-brand">
                   Schedule a Call
                 </Link>
               </li>
               <li>
-                <Link href="/submit-review" className="text-white/80 hover:text-lime">
+                <Link href="/submit-review" className="text-muted hover:text-emerald-brand">
                   Submit Review
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="text-white/80 hover:text-lime">
+                <Link href="/contact" className="text-muted hover:text-emerald-brand">
                   Contact
                 </Link>
               </li>
@@ -125,14 +119,14 @@ export function SiteFooter() {
 
           {/* Column 3: Services */}
           <div className="lg:col-span-3">
-            <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-muted">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-slate-ink">
               Services
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link
                   href="/services/website-development"
-                  className="text-white/80 hover:text-lime"
+                  className="text-muted hover:text-emerald-brand"
                 >
                   Web Development
                 </Link>
@@ -140,7 +134,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/services/mobile-app-development"
-                  className="text-white/80 hover:text-lime"
+                  className="text-muted hover:text-emerald-brand"
                 >
                   Mobile App Development
                 </Link>
@@ -148,7 +142,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/services/ecommerce-development"
-                  className="text-white/80 hover:text-lime"
+                  className="text-muted hover:text-emerald-brand"
                 >
                   E-commerce
                 </Link>
@@ -156,7 +150,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/services/ui-ux-design"
-                  className="text-white/80 hover:text-lime"
+                  className="text-muted hover:text-emerald-brand"
                 >
                   UI/UX Design
                 </Link>
@@ -164,7 +158,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/services/custom-software-development"
-                  className="text-white/80 hover:text-lime"
+                  className="text-muted hover:text-emerald-brand"
                 >
                   Custom Software
                 </Link>
@@ -172,7 +166,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/services/ai-solutions"
-                  className="text-white/80 hover:text-lime"
+                  className="text-muted hover:text-emerald-brand"
                 >
                   AI Solutions
                 </Link>
@@ -182,15 +176,18 @@ export function SiteFooter() {
 
           {/* Column 4: Contact */}
           <div className="lg:col-span-3">
-            <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-muted">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-slate-ink">
               Direct Channels
             </h2>
             <div className="mt-4 space-y-3 text-sm">
               <a
                 href={emailHref}
-                className="flex items-start gap-2.5 text-white/85 transition-colors hover:text-lime"
+                className="flex items-start gap-2.5 text-slate-ink transition-colors hover:text-emerald-brand"
               >
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-lime" aria-hidden="true" />
+                <Mail
+                  className="mt-0.5 h-4 w-4 shrink-0 text-emerald-brand"
+                  aria-hidden="true"
+                />
                 <span>
                   {brandConfig.contact.email
                     ? brandConfig.contact.email
@@ -203,10 +200,10 @@ export function SiteFooter() {
                   href={whatsAppHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-2.5 text-white/85 transition-colors hover:text-lime"
+                  className="flex items-start gap-2.5 text-slate-ink transition-colors hover:text-emerald-brand"
                 >
                   <MessageCircle
-                    className="mt-0.5 h-4 w-4 shrink-0 text-lime"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-emerald-brand"
                     aria-hidden="true"
                   />
                   <span>Chat on WhatsApp</span>
@@ -214,10 +211,10 @@ export function SiteFooter() {
               ) : (
                 <Link
                   href={whatsAppHref}
-                  className="flex items-start gap-2.5 text-white/85 transition-colors hover:text-lime"
+                  className="flex items-start gap-2.5 text-slate-ink transition-colors hover:text-emerald-brand"
                 >
                   <MessageCircle
-                    className="mt-0.5 h-4 w-4 shrink-0 text-blue"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-emerald-brand"
                     aria-hidden="true"
                   />
                   <span>Request WhatsApp Callback</span>
@@ -226,7 +223,10 @@ export function SiteFooter() {
 
               {brandConfig.contact.location && (
                 <p className="flex items-start gap-2.5 text-muted">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-blue" aria-hidden="true" />
+                  <MapPin
+                    className="mt-0.5 h-4 w-4 shrink-0 text-emerald-brand"
+                    aria-hidden="true"
+                  />
                   <span>{brandConfig.contact.location}</span>
                 </p>
               )}
@@ -234,7 +234,7 @@ export function SiteFooter() {
               <div className="pt-2">
                 <Link
                   href="/start-a-project"
-                  className="inline-flex items-center gap-2 border border-white/20 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:border-lime hover:bg-lime hover:text-ink"
+                  className="inline-flex items-center gap-2 rounded-lg bg-emerald-brand px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-emerald-deep"
                 >
                   <span>Start a Project</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -244,29 +244,32 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* Architectural Footer Baseline Wordmark */}
+        {/* Subtle Architectural Baseline */}
         <div
           aria-hidden="true"
-          className="mt-14 select-none border-t border-white/10 pt-8"
+          className="mt-12 select-none border-t border-line pt-6"
         >
-          <p className="font-display text-[clamp(2.5rem,9vw,7rem)] font-bold leading-none tracking-tighter text-white/[0.04]">
-            {brandConfig.name.toUpperCase()}
+          <p className="font-display text-[clamp(2.5rem,9vw,6.5rem)] font-bold leading-none tracking-tighter text-slate-ink/[0.05]">
+            DUOPRENEUR
           </p>
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="mt-6 flex flex-col justify-between gap-4 border-t border-white/10 pt-6 text-xs text-muted sm:flex-row sm:items-center">
+        <div className="mt-5 flex flex-col justify-between gap-4 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center">
           <p>
             &copy; <CurrentYear /> {brandConfig.legalName}. All rights reserved.
           </p>
           <nav aria-label="Legal" className="flex flex-wrap gap-5">
-            <Link href="/privacy-policy" className="hover:text-white">
+            <Link href="/privacy-policy" className="hover:text-emerald-brand">
               Privacy Policy
             </Link>
-            <Link href="/terms-and-conditions" className="hover:text-white">
+            <Link
+              href="/terms-and-conditions"
+              className="hover:text-emerald-brand"
+            >
               Terms &amp; Conditions
             </Link>
-            <Link href="/cookie-policy" className="hover:text-white">
+            <Link href="/cookie-policy" className="hover:text-emerald-brand">
               Cookie Policy
             </Link>
           </nav>
