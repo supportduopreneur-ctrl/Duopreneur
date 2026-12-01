@@ -1,26 +1,132 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-ink: #101820;
+  --bg-ink-surface: #16202b;
+  --bg-ink-elevated: #1c2836;
+  --bg-paper: #f5f4ef;
+  --bg-paper-surface: #eceae2;
+  --accent-lime: #c7f36b;
+  --accent-blue: #5b6cff;
+  --text-on-dark: #ffffff;
+  --text-on-light: #1b242b;
+  --text-muted: #9ba5ac;
+  --text-muted-light: #4e5a65;
+  --border-dark: rgba(255, 255, 255, 0.12);
+  --border-light: rgba(27, 36, 43, 0.12);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--bg-ink);
+  --color-ink-surface: var(--bg-ink-surface);
+  --color-ink-elevated: var(--bg-ink-elevated);
+  --color-paper: var(--bg-paper);
+  --color-paper-surface: var(--bg-paper-surface);
+  --color-lime: var(--accent-lime);
+  --color-blue: var(--accent-blue);
+  --color-ink-text: var(--text-on-light);
+  --color-muted: var(--text-muted);
+  --color-muted-dark: var(--text-muted-light);
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-ink);
+  color: var(--text-on-dark);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Architectural hairline grids */
+.bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(16, 24, 32, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 24, 32, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* High-contrast focus rings across light and dark surfaces */
+:where(a[href], button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-lime);
+  outline-offset: 3px;
+}
+
+.surface-light :where(a[href], button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 3px;
+}
+
+/* Accessible visually-hidden utility (opts out on focus-within for skip links) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Modern native <details> accordion animation */
+details.faq-item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.faq-item:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.faq-item::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.28s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+  }
+}
+
+details.faq-item summary {
+  list-style: none;
+}
+
+details.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Form controls accessible baseline */
+.field-control {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+}
+
+@media (pointer: coarse) {
+  .field-control {
+    min-height: 52px;
+  }
 }
