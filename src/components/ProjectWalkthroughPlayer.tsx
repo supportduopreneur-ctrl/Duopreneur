@@ -32,7 +32,9 @@ export function ProjectWalkthroughPlayer({
         <div className="flex items-center justify-between border-b border-line bg-surface px-4 py-2.5">
           <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-deep">
             <Film className="h-3.5 w-3.5" aria-hidden="true" />
-            Project Screen Recording
+            {project.isDemoSample
+              ? "Project Screen Recording"
+              : "Live Project Screen Recording"}
           </span>
           <span className="font-mono text-[11px] text-muted">
             {project.category}
@@ -40,11 +42,12 @@ export function ProjectWalkthroughPlayer({
         </div>
         <video
           controls
+          playsInline
           preload="metadata"
           poster={project.posterImage}
-          className="aspect-video w-full bg-slate-ink object-cover"
+          className="aspect-video w-full bg-slate-ink object-contain"
         >
-          <source src={project.videoUrl} />
+          <source src={project.videoUrl} type="video/mp4" />
           Your browser does not support embedded video playback.
         </video>
       </div>

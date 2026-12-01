@@ -252,6 +252,17 @@ export default async function CaseStudyPage({
                     <span>Build Something Similar</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
+                  {project.liveDemoUrl && (
+                    <a
+                      href={project.liveDemoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-lg border border-emerald-brand/30 bg-elevated px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-emerald-deep hover:border-emerald-brand"
+                    >
+                      <span>Open Live Platform</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
                   <Link
                     href="/schedule-call"
                     className="inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-slate-ink hover:border-emerald-brand hover:text-emerald-brand"

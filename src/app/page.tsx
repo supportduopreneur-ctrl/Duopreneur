@@ -204,11 +204,12 @@ export default function HomePage() {
                 03 / Our Past Work
               </p>
               <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-ink sm:text-4xl">
-                4 Featured Project Walkthroughs
+                Past Projects &amp; Live Screen Recordings
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-muted">
-                Watch interactive product walkthroughs below—ready to play your
-                uploaded MP4/WebM screen-recording videos directly in each card.
+                Watch real screen-recorded product walkthroughs alongside
+                sample reference architectures across healthcare, B2B,
+                commerce, and AI.
               </p>
             </div>
             <Link

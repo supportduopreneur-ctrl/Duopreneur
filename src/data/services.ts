@@ -98,7 +98,7 @@ export const servicesData: ServiceItem[] = [
       "Booking, scheduling, and resource systems",
       "B2B SaaS workspaces",
     ],
-    relatedProjectSlugs: ["meridian-logistics-portal", "pulseflow-saas-workspace"],
+    relatedProjectSlugs: ["meridian-logistics-portal", "hospital-dops-surgery-management"],
   },
   {
     slug: "mobile-app-development",
@@ -203,7 +203,7 @@ export const servicesData: ServiceItem[] = [
       "Automated invoicing & quoting systems",
       "Custom industry-specific operations platforms",
     ],
-    relatedProjectSlugs: ["meridian-logistics-portal", "pulseflow-saas-workspace"],
+    relatedProjectSlugs: ["meridian-logistics-portal", "hospital-dops-surgery-management"],
   },
   {
     slug: "ui-ux-design",
@@ -238,7 +238,7 @@ export const servicesData: ServiceItem[] = [
       "Multi-brand design system foundations",
       "Conversion-focused marketing & checkout redesigns",
     ],
-    relatedProjectSlugs: ["atelier-commerce-engine", "pulseflow-saas-workspace"],
+    relatedProjectSlugs: ["atelier-commerce-engine", "hospital-dops-surgery-management"],
   },
   {
     slug: "backend-api-development",
@@ -342,7 +342,7 @@ export const servicesData: ServiceItem[] = [
       "Internal tools commercialized into SaaS",
       "Team collaboration & reporting platforms",
     ],
-    relatedProjectSlugs: ["pulseflow-saas-workspace"],
+    relatedProjectSlugs: ["hospital-dops-surgery-management"],
   },
   {
     slug: "database-system-integration",
@@ -408,7 +408,7 @@ export const servicesData: ServiceItem[] = [
       "Taking over & stabilizing existing codebases",
       "Monthly security, backup, and performance care",
     ],
-    relatedProjectSlugs: ["pulseflow-saas-workspace"],
+    relatedProjectSlugs: ["hospital-dops-surgery-management"],
   },
   {
     slug: "seo-digital-growth",
