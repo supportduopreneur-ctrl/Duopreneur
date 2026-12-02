@@ -15,9 +15,9 @@ export interface CaseStudy {
   title: string;
   category:
     | "Healthcare Software"
+    | "UI/UX & SaaS Platform"
     | "Web Application"
     | "E-commerce"
-    | "SaaS Product"
     | "AI Solution";
   year: string;
   shortDescription: string;
@@ -134,6 +134,158 @@ export const portfolioProjects: CaseStudy[] = [
       "Actively adopted in daily hospital practice by 35–40 doctors.",
       "Centralized OPD, IPD, Ward, OT, Skin Bank, and Academic workflows in one live platform.",
       "Deployed live with mobile-friendly PWA access and automated reporting.",
+    ],
+  },
+  {
+    slug: "careerfleet-platform",
+    isDemoSample: false,
+    sampleLabel: "Live Product • Flagship UI/UX Showcase",
+    title: "CareerFleet — Human-Assisted Tech Job Platform",
+    category: "UI/UX & SaaS Platform",
+    year: "Live Product",
+    shortDescription:
+      "A conversion-focused, high-craft UI/UX and full-stack web platform for human-assisted tech job hunting—showcasing bespoke warm editorial styling, live animated status feeds, interactive 4-station workflows, and transparent application tracking.",
+    technologies: [
+      "Next.js",
+      "React.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "REST APIs",
+    ],
+    accentColor: "blue",
+    liveDemoUrl: "https://www.careerfleethq.com/",
+    walkthroughFrames: [
+      {
+        timestamp: "00:00",
+        screenTitle: "Editorial Hero & Live Activity Feed",
+        routePath: "/",
+        highlightLabel: "UI/UX Craftsmanship",
+        caption:
+          "Warm mint-cream surfaces paired with frosted glass navigation, ambient mesh gradients, and a live animated submission feed.",
+        metricsRow: [
+          { label: "Visual System", value: "Bespoke Light UI" },
+          { label: "Motion", value: "Marquee + Feed" },
+          { label: "Conversion", value: "Trial + Pricing" },
+        ],
+        rows: [
+          {
+            title: "Stripe — Direct Referral Outreach",
+            status: "Live",
+            tag: "Hero Feed Card",
+          },
+          {
+            title: "Meta — 98% ATS Resume Match",
+            status: "Live",
+            tag: "Animated Stream",
+          },
+          {
+            title: "Google — Specialist Submitted",
+            status: "Live",
+            tag: "Verified Proof",
+          },
+        ],
+      },
+      {
+        timestamp: "00:14",
+        screenTitle: "4-Station Interactive Process & Comparison",
+        routePath: "/#how-it-works",
+        highlightLabel: "Interactive UX",
+        caption:
+          "Interactive 4-station switcher (Profile Setup -> Job Matching -> Resume Tailoring -> Human Submission) plus clear AI vs Human comparison.",
+        metricsRow: [
+          { label: "Station 01", value: "5 Mins Setup" },
+          { label: "Station 03", value: "95%+ ATS Match" },
+          { label: "Station 04", value: "Screenshot Proof" },
+        ],
+        rows: [
+          {
+            title: "Dual-Track Company Marquee",
+            status: "60fps CSS",
+            tag: "Edge Masked",
+          },
+          {
+            title: "Interactive Process Station Tabs",
+            status: "Stateful UI",
+            tag: "Responsive",
+          },
+          {
+            title: "AI Auto-Apply vs Specialist Matrix",
+            status: "High Clarity",
+            tag: "Conversion UI",
+          },
+        ],
+      },
+      {
+        timestamp: "00:26",
+        screenTitle: "Transparent Application Tracker & Pricing",
+        routePath: "/application-tracking",
+        highlightLabel: "Product Dashboard",
+        caption:
+          "Expandable per-company submission rows with tailored resume/cover letter links, submission screenshot proof, and tiered INR/USD plans.",
+        metricsRow: [
+          { label: "Tracker", value: "Expandable Rows" },
+          { label: "Proof", value: "Per Submission" },
+          { label: "Payments", value: "UPI & Cards" },
+        ],
+        rows: [
+          {
+            title: "Resume & Cover Letter Artifact Links",
+            status: "Attached",
+            tag: "Per Role",
+          },
+          {
+            title: "Submission Screenshot Proof Drawer",
+            status: "Verified",
+            tag: "Full Audit",
+          },
+          {
+            title: "Basic / Standard / Ultimate Plans",
+            status: "UPI Ready",
+            tag: "INR & USD",
+          },
+        ],
+      },
+    ],
+    overview:
+      "CareerFleet demonstrates the level of UI/UX design polish, motion choreography, and product clarity we engineer for client businesses. Built for tech professionals seeking human-assisted job applications, the interface turns a multi-step service into an effortless, trustworthy digital experience.",
+    clientProblem:
+      "Job-assistance and career services often feel cluttered or untrustworthy online—making it hard for prospective users to understand the workflow, compare human specialists against generic AI auto-apply bots, or see transparent proof of work.",
+    ourSolution:
+      "We crafted a bespoke editorial UI system built on warm mint-cream surfaces, crisp typography, ambient radial glows, a live hero activity stream, a dual-track tech company marquee, interactive 4-station workflow cards, an expandable Application Tracker preview with screenshot proofs, and clear tiered pricing.",
+    developmentApproach: [
+      "Designed a custom visual identity—frosted glass navigation, warm diffused elevation shadows, and purposeful micro-animations without visual clutter.",
+      "Engineered interactive product storytelling sections: Hero live status stream, masked edge marquee, and clickable 4-station onboarding flow.",
+      "Built an interactive Application Tracker preview where visitors expand real-feeling submission rows to inspect tailored resumes, cover letters, and proof screenshots.",
+      "Structured mobile-first conversion flows including a 10-job free trial entry point and transparent INR/USD plan comparison.",
+    ],
+    keyFeatures: [
+      "Flagship UI/UX craftsmanship: warm editorial palette, diffused shadows, and fluid micro-interactions",
+      "Live animated hero submission stream + dual-track tech company marquee",
+      "Interactive 4-station workflow switcher (Profile Setup, Job Matching, Resume Tailoring, Human Submission)",
+      "Expandable Application Tracker preview with per-submission resume, cover letter, and screenshot proof",
+      "Conversion-optimized pricing tiers (Basic, Standard, Ultimate) supporting UPI, GPay, PhonePe, Paytm & Cards",
+    ],
+    architectureHighlights: [
+      {
+        label: "UI/UX & Motion Polish",
+        detail:
+          "Compositor-friendly CSS marquee, floating badges, pulse rings, and crisp interactive state transitions.",
+      },
+      {
+        label: "Trust-Driven Product Preview",
+        detail:
+          "Interactive tracker table lets prospective clients inspect proof-of-work before signing up.",
+      },
+      {
+        label: "Responsive Conversion Flow",
+        detail:
+          "Consistent hierarchy from desktop widescreen down to mobile cards and sticky header navigation.",
+      },
+    ],
+    outcomes: [
+      "Showcases our studio's benchmark for high-craft UI/UX and conversion-first frontend engineering.",
+      "Live production platform accessible at careerfleethq.com.",
+      "Demonstrates how complex service workflows become intuitive through clean interface design.",
     ],
   },
   {
@@ -420,6 +572,7 @@ export const portfolioProjects: CaseStudy[] = [
 export const projectCategories = [
   "All",
   "Healthcare Software",
+  "UI/UX & SaaS Platform",
   "Web Application",
   "E-commerce",
   "AI Solution",

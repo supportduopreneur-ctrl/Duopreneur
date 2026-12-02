@@ -238,7 +238,7 @@ export const servicesData: ServiceItem[] = [
       "Multi-brand design system foundations",
       "Conversion-focused marketing & checkout redesigns",
     ],
-    relatedProjectSlugs: ["atelier-commerce-engine", "hospital-dops-surgery-management"],
+    relatedProjectSlugs: ["careerfleet-platform", "hospital-dops-surgery-management"],
   },
   {
     slug: "backend-api-development",
