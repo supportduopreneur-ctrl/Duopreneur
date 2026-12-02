@@ -153,6 +153,7 @@ export const portfolioProjects: CaseStudy[] = [
       "REST APIs",
     ],
     accentColor: "blue",
+    videoUrl: "/demos/career-fleet.mp4",
     liveDemoUrl: "https://www.careerfleethq.com/",
     walkthroughFrames: [
       {
