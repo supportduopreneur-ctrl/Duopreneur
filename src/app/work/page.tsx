@@ -5,7 +5,7 @@ import { FinalCtaSection } from "@/components/FinalCtaSection";
 
 export const metadata: Metadata = {
   title: "Our Work & Case Studies",
-  description: `Browse ${brandConfig.name}'s sample engineering case studies, interactive project walkthroughs, and reference architectures.`,
+  description: `Explore ${brandConfig.name}'s live production software platforms, UI/UX case studies, and screen-recorded product walkthroughs.`,
   alternates: { canonical: "/work" },
 };
 
@@ -19,13 +19,11 @@ export default function WorkPage() {
             Portfolio &amp; Walkthroughs
           </p>
           <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold tracking-tight text-slate-ink sm:text-5xl">
-            Selected Architectures &amp; Interactive Project Walkthroughs
+            Live Production Platforms &amp; Product Walkthroughs
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-            Play step-by-step interactive walkthroughs or review each sample
-            case study&rsquo;s architecture and technology choices. Verified
-            client launches and screen recordings replace demo items as projects
-            ship.
+            Watch real screen recordings and explore the architecture, UI/UX
+            design decisions, and live deployments behind our shipped work.
           </p>
         </div>
       </section>

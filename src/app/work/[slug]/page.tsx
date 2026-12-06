@@ -230,7 +230,7 @@ export default async function CaseStudyPage({
 
               <div className="rounded-2xl border border-line bg-white p-6 shadow-xs">
                 <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-emerald-brand">
-                  Sample Scope Outcomes
+                  Project Outcomes
                 </p>
                 <ul className="mt-4 space-y-2.5 text-sm text-muted">
                   {project.outcomes.map((outcome) => (

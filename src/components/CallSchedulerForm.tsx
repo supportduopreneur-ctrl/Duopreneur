@@ -199,7 +199,7 @@ export function CallSchedulerForm() {
                 href="/work"
                 className="rounded-lg bg-emerald-brand px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-deep"
               >
-                Explore Sample Case Studies
+                Explore Our Work
               </Link>
               <Link
                 href="/"

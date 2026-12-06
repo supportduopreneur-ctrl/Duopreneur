@@ -207,9 +207,8 @@ export default function HomePage() {
                 Past Projects &amp; Live Screen Recordings
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-muted">
-                Watch real screen-recorded product walkthroughs alongside
-                sample reference architectures across healthcare, B2B,
-                commerce, and AI.
+                Watch real screen-recorded walkthroughs of our live production
+                platforms across clinical healthcare and SaaS UI/UX.
               </p>
             </div>
             <Link
@@ -222,7 +221,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 grid gap-8 md:grid-cols-2">
-            {portfolioProjects.slice(0, 4).map((project, idx) => (
+            {portfolioProjects.map((project, idx) => (
               <Reveal key={project.slug} delay={idx * 0.05}>
                 <article className="flex h-full flex-col justify-between rounded-3xl border border-line bg-white p-6 shadow-warm-sm transition-all hover:-translate-y-0.5 hover:border-emerald-brand/45 hover:shadow-warm-lg">
                   <div>

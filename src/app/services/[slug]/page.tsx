@@ -232,7 +232,7 @@ export default async function ServiceDetailPage({
               {relatedProjects.length > 0 && (
                 <div className="rounded-2xl border border-line bg-white p-6 shadow-xs">
                   <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-emerald-brand">
-                    Related Sample Architectures
+                    Related Case Studies
                   </p>
                   <div className="mt-4 space-y-3">
                     {relatedProjects.map((project) => (

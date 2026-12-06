@@ -250,7 +250,7 @@ export function ProjectWizardForm() {
                 href="/work"
                 className="rounded-lg border border-line bg-surface px-5 py-3 text-sm font-semibold text-slate-ink hover:border-emerald-brand"
               >
-                Explore Sample Case Studies
+                Explore Our Work
               </Link>
             </div>
           </div>

@@ -90,8 +90,8 @@ export function PortfolioBrowser() {
       </div>
 
       <p className="mt-5 font-mono text-xs text-muted" aria-live="polite">
-        Showing {filteredProjects.length} of {portfolioProjects.length} sample
-        case studies
+        Showing {filteredProjects.length} of {portfolioProjects.length}{" "}
+        production case studies
       </p>
 
       {filteredProjects.length > 0 ? (
@@ -158,7 +158,7 @@ export function PortfolioBrowser() {
       ) : (
         <div className="mt-8 rounded-2xl border border-dashed border-line bg-white p-10 text-center">
           <p className="font-display text-lg font-bold text-slate-ink">
-            No matching sample projects found.
+            No matching projects found.
           </p>
           <p className="mt-1 text-sm text-muted">
             Try clearing your search filter or switching categories.

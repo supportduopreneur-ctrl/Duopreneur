@@ -63,7 +63,7 @@ export const servicesData: ServiceItem[] = [
       "Company rebrands & editorial platforms",
       "High-converting service landing pages",
     ],
-    relatedProjectSlugs: ["meridian-logistics-portal", "atelier-commerce-engine"],
+    relatedProjectSlugs: ["careerfleet-platform"],
   },
   {
     slug: "web-application-development",
@@ -98,7 +98,7 @@ export const servicesData: ServiceItem[] = [
       "Booking, scheduling, and resource systems",
       "B2B SaaS workspaces",
     ],
-    relatedProjectSlugs: ["meridian-logistics-portal", "hospital-dops-surgery-management"],
+    relatedProjectSlugs: ["hospital-dops-surgery-management", "careerfleet-platform"],
   },
   {
     slug: "mobile-app-development",
@@ -133,7 +133,7 @@ export const servicesData: ServiceItem[] = [
       "Customer loyalty & membership apps",
       "Startup MVP mobile launches",
     ],
-    relatedProjectSlugs: ["meridian-logistics-portal"],
+    relatedProjectSlugs: ["hospital-dops-surgery-management"],
   },
   {
     slug: "ecommerce-development",
@@ -168,7 +168,7 @@ export const servicesData: ServiceItem[] = [
       "Multi-category curated marketplaces",
       "Subscription & digital product storefronts",
     ],
-    relatedProjectSlugs: ["atelier-commerce-engine"],
+    relatedProjectSlugs: ["careerfleet-platform"],
   },
   {
     slug: "custom-software-development",
@@ -203,7 +203,7 @@ export const servicesData: ServiceItem[] = [
       "Automated invoicing & quoting systems",
       "Custom industry-specific operations platforms",
     ],
-    relatedProjectSlugs: ["meridian-logistics-portal", "hospital-dops-surgery-management"],
+    relatedProjectSlugs: ["hospital-dops-surgery-management", "careerfleet-platform"],
   },
   {
     slug: "ui-ux-design",
@@ -273,7 +273,7 @@ export const servicesData: ServiceItem[] = [
       "CRM, ERP, and webhook orchestration",
       "High-integrity data ingestion pipelines",
     ],
-    relatedProjectSlugs: ["meridian-logistics-portal", "synthdesk-ai-knowledge"],
+    relatedProjectSlugs: ["hospital-dops-surgery-management", "careerfleet-platform"],
   },
   {
     slug: "ai-solutions",
@@ -308,7 +308,7 @@ export const servicesData: ServiceItem[] = [
       "Guided customer onboarding copilots",
       "Intelligent search across product catalogs",
     ],
-    relatedProjectSlugs: ["synthdesk-ai-knowledge"],
+    relatedProjectSlugs: ["careerfleet-platform"],
   },
   {
     slug: "saas-product-development",
@@ -375,7 +375,7 @@ export const servicesData: ServiceItem[] = [
       "Database refactoring & performance tuning",
       "CRM/ERP and payment platform syncing",
     ],
-    relatedProjectSlugs: ["meridian-logistics-portal"],
+    relatedProjectSlugs: ["hospital-dops-surgery-management"],
   },
   {
     slug: "maintenance-technical-support",
@@ -441,7 +441,7 @@ export const servicesData: ServiceItem[] = [
       "Site migration without ranking loss",
       "Conversion funnel & analytics instrumentation",
     ],
-    relatedProjectSlugs: ["atelier-commerce-engine"],
+    relatedProjectSlugs: ["careerfleet-platform"],
   },
 ];
 
