@@ -68,7 +68,9 @@ export async function POST(request: Request) {
 
     try {
       await sendEnquiryNotification({
-        subject: `New Discovery Call Request — ${sanitized.preferredDate} at ${sanitized.preferredTimeSlot}`,
+        subject: `[IMPORTANT • CALL REQUEST] ${sanitized.fullName} — ${sanitized.preferredDate} at ${sanitized.preferredTimeSlot}`,
+        badge: "IMPORTANT • DISCOVERY CALL REQUEST",
+        priority: "high",
         replyTo: sanitized.email,
         rows: [
           { label: "Booking ID", value: saved.id },

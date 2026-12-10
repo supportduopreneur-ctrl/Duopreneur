@@ -70,7 +70,9 @@ export async function POST(request: Request) {
 
     try {
       await sendEnquiryNotification({
-        subject: `New Project Brief — ${sanitized.projectTitle}`,
+        subject: `[IMPORTANT • PROJECT BRIEF] ${sanitized.fullName} — ${sanitized.projectTitle}`,
+        badge: "IMPORTANT • CLIENT PROJECT BRIEF",
+        priority: "high",
         replyTo: sanitized.email,
         rows: [
           { label: "Reference ID", value: saved.id },

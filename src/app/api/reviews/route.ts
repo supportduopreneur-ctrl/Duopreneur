@@ -66,7 +66,9 @@ export async function POST(request: Request) {
 
     try {
       await sendEnquiryNotification({
-        subject: `New Client Review Submitted — ${sanitized.projectName}`,
+        subject: `[CLIENT REVIEW] ${sanitized.clientName} (${sanitized.rating}/5) — ${sanitized.projectName}`,
+        badge: "CLIENT REVIEW SUBMITTED",
+        priority: "normal",
         replyTo: process.env.ENQUIRY_NOTIFY_TO || "noreply@localhost",
         rows: [
           { label: "Review ID", value: saved.id },
