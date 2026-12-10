@@ -274,7 +274,7 @@ export function ProjectWizardForm() {
                 key={item.number}
                 aria-current={isCurrent ? "step" : undefined}
                 className={cn(
-                  "rounded-xl border px-3 py-2.5 text-left transition-colors",
+                  "rounded-xl border px-3 py-2.5 text-left transition-colors last:col-span-2 sm:last:col-span-1",
                   isCurrent
                     ? "border-emerald-brand bg-emerald-brand text-white"
                     : isDone
@@ -354,7 +354,7 @@ export function ProjectWizardForm() {
             </p>
 
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
-              <div className="flex flex-col gap-1.5">
+              <div className="flex min-w-0 flex-col gap-1.5">
                 <label htmlFor="wiz-name" className="text-sm font-semibold">
                   Full Name <span aria-hidden="true">*</span>
                 </label>
@@ -626,7 +626,7 @@ export function ProjectWizardForm() {
             </p>
 
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
-              <div className="flex flex-col gap-1.5">
+              <div className="flex min-w-0 flex-col gap-1.5">
                 <label htmlFor="wiz-budget" className="text-sm font-semibold">
                   Estimated Budget <span aria-hidden="true">*</span>
                 </label>
@@ -652,7 +652,7 @@ export function ProjectWizardForm() {
                 </select>
               </div>
 
-              <div className="flex flex-col gap-1.5">
+              <div className="flex min-w-0 flex-col gap-1.5">
                 <label htmlFor="wiz-timeline" className="text-sm font-semibold">
                   Target Timeline <span aria-hidden="true">*</span>
                 </label>

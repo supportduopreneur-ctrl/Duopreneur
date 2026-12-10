@@ -228,7 +228,7 @@ export function ReviewSubmissionForm() {
           />
         </div>
 
-        <div className="flex flex-col gap-1.5">
+        <div className="flex min-w-0 flex-col gap-1.5">
           <label htmlFor="rev-type" className="text-sm font-semibold">
             Engagement Type <span aria-hidden="true">*</span>
           </label>

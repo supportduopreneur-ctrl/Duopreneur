@@ -116,7 +116,7 @@ export default async function CaseStudyPage({
       <section className="bg-surface py-16 text-slate-ink sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
-            <div className="space-y-10 lg:col-span-8">
+            <div className="min-w-0 space-y-10 lg:col-span-8">
               <div>
                 <h2 className="font-display text-2xl font-bold text-slate-ink">
                   Project Walkthrough &amp; Screen Preview
@@ -186,7 +186,7 @@ export default async function CaseStudyPage({
               </div>
             </div>
 
-            <aside className="space-y-6 lg:col-span-4">
+            <aside className="min-w-0 space-y-6 lg:col-span-4">
               <div className="rounded-2xl border border-line bg-white p-6 shadow-xs">
                 <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-emerald-brand">
                   Key Features

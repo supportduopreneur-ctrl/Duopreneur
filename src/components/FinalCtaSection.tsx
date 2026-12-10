@@ -15,23 +15,23 @@ export function FinalCtaSection({
   primaryHref = "/start-a-project",
 }: FinalCtaSectionProps) {
   return (
-    <section className="relative overflow-hidden border-t border-line bg-cream py-20 text-slate-ink sm:py-24">
+    <section className="relative border-t border-line bg-cream py-14 text-slate-ink sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="hero-ambient-glow relative overflow-hidden rounded-3xl border border-line bg-white p-8 shadow-warm-xl sm:p-12 lg:p-16">
+        <div className="hero-ambient-glow relative rounded-3xl border border-line bg-white p-6 shadow-warm-xl sm:p-12 lg:p-16">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-8">
+            <div className="min-w-0 lg:col-span-8">
               <span className="inline-flex items-center gap-2 rounded-full bg-elevated px-3.5 py-1 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-emerald-deep">
                 Your Vision, Our Technology
               </span>
-              <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-slate-ink sm:text-4xl lg:text-5xl">
+              <h2 className="mt-4 font-display text-2xl font-bold tracking-tight text-slate-ink sm:text-4xl lg:text-5xl">
                 {headline}
               </h2>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:mt-4 sm:text-lg">
                 {description}
               </p>
             </div>
 
-            <div className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:flex-col lg:items-end">
+            <div className="flex min-w-0 flex-col gap-3 sm:flex-row lg:col-span-4 lg:flex-col lg:items-end">
               <Link
                 href={primaryHref}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-ink px-7 py-4 text-sm font-bold text-cream shadow-warm-md transition-all hover:bg-[#143A2C] hover:shadow-warm-lg"

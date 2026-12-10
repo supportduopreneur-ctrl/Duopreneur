@@ -29,7 +29,7 @@ export function ProcessStations() {
               aria-selected={active}
               onClick={() => setActiveIdx(idx)}
               className={cn(
-                "group rounded-2xl border p-3.5 text-left transition-all",
+                "group rounded-2xl border p-3.5 text-left transition-all last:col-span-2 sm:last:col-span-1",
                 active
                   ? "border-slate-ink bg-slate-ink text-white shadow-warm-md"
                   : "border-line bg-white text-slate-ink hover:border-emerald-brand/50"
@@ -58,10 +58,10 @@ export function ProcessStations() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
         role="tabpanel"
-        className="rounded-3xl border border-line bg-white p-6 shadow-warm-lg sm:p-10"
+        className="rounded-3xl border border-line bg-white p-5 shadow-warm-lg sm:p-10"
       >
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-6">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-8">
+          <div className="min-w-0 lg:col-span-6">
             <span className="inline-flex items-center gap-2 rounded-full bg-elevated px-3.5 py-1 font-mono text-xs font-semibold text-emerald-deep">
               Stage {activeStep.number} of 07
             </span>
@@ -73,7 +73,7 @@ export function ProcessStations() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-line bg-cream p-6 lg:col-span-6">
+          <div className="min-w-0 rounded-2xl border border-line bg-cream p-5 sm:p-6 lg:col-span-6">
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-deep">
               Deliverables &amp; Collaboration
             </p>

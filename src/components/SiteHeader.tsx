@@ -118,16 +118,16 @@ export function SiteHeader() {
         Skip to main content
       </a>
 
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-20 sm:gap-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           prefetch={true}
-          className="group flex items-center gap-3 transition-opacity hover:opacity-90"
+          className="group flex min-w-0 items-center gap-2.5 transition-opacity hover:opacity-90 sm:gap-3"
         >
-          <BrandMark />
-          <div className="flex flex-col">
-            <BrandWordmark className="text-lg leading-none" />
-            <span className="mt-1 font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-muted">
+          <BrandMark className="h-8 sm:h-9" />
+          <div className="flex min-w-0 flex-col">
+            <BrandWordmark className="text-base leading-none sm:text-lg" />
+            <span className="mt-1 truncate font-mono text-[8.5px] font-medium uppercase tracking-[0.12em] text-muted sm:text-[9px] sm:tracking-[0.14em]">
               {brandConfig.tagline}
             </span>
           </div>
@@ -182,7 +182,7 @@ export function SiteHeader() {
             {servicesOpen && (
               <div
                 id="services-desktop-menu"
-                className="absolute left-1/2 top-full w-[640px] -translate-x-1/2 pt-2"
+                className="absolute left-1/2 top-full w-[640px] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-2"
               >
                 <div className="rounded-2xl border border-line bg-white p-5 shadow-2xl">
                   <div className="mb-3 flex items-center justify-between border-b border-line pb-3">
@@ -249,7 +249,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2.5">
           <Link
             href="/schedule-call"
             prefetch={true}
@@ -288,14 +288,14 @@ export function SiteHeader() {
           aria-label="Mobile navigation"
           className="fixed inset-0 z-50 flex flex-col bg-white lg:hidden"
         >
-          <div className="flex h-20 items-center justify-between border-b border-line px-4 sm:px-6">
+          <div className="flex h-16 items-center justify-between border-b border-line px-4 sm:h-20 sm:px-6">
             <Link
               href="/"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-3"
+              className="flex min-w-0 items-center gap-2.5 sm:gap-3"
             >
-              <BrandMark />
-              <BrandWordmark />
+              <BrandMark className="h-8 sm:h-9" />
+              <BrandWordmark className="text-base sm:text-lg" />
             </Link>
             <button
               ref={mobileCloseRef}

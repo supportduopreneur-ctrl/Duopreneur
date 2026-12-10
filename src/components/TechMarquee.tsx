@@ -32,7 +32,7 @@ export function TechMarquee() {
   return (
     <section
       aria-label="Supported technologies marquee"
-      className="border-b border-line bg-cream py-12 text-slate-ink"
+      className="max-w-full overflow-x-clip border-b border-line bg-cream py-10 text-slate-ink sm:py-12"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -77,13 +77,13 @@ export function TechMarquee() {
           {[...rowOne, ...rowOne].map((tech, idx) => (
             <div
               key={`${tech}-${idx}`}
-              className="flex shrink-0 items-center gap-2.5 rounded-full border border-line bg-white px-5 py-2.5 shadow-warm-sm"
+              className="flex shrink-0 items-center gap-2 rounded-full border border-line bg-white px-4 py-2 shadow-warm-sm sm:gap-2.5 sm:px-5 sm:py-2.5"
             >
               <span
                 className="h-2 w-2 rounded-full bg-emerald-brand"
                 aria-hidden="true"
               />
-              <span className="font-display text-sm font-bold text-slate-ink">
+              <span className="font-display text-xs font-bold text-slate-ink sm:text-sm">
                 {tech}
               </span>
             </div>
@@ -100,13 +100,13 @@ export function TechMarquee() {
           {[...rowTwo, ...rowTwo].map((tech, idx) => (
             <div
               key={`${tech}-${idx}`}
-              className="flex shrink-0 items-center gap-2.5 rounded-full border border-line bg-white px-5 py-2.5 shadow-warm-sm"
+              className="flex shrink-0 items-center gap-2 rounded-full border border-line bg-white px-4 py-2 shadow-warm-sm sm:gap-2.5 sm:px-5 sm:py-2.5"
             >
               <span
                 className="h-2 w-2 rounded-full bg-lime-accent ring-1 ring-slate-ink/25"
                 aria-hidden="true"
               />
-              <span className="font-display text-sm font-bold text-slate-ink">
+              <span className="font-display text-xs font-bold text-slate-ink sm:text-sm">
                 {tech}
               </span>
             </div>

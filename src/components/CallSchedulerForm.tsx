@@ -246,8 +246,8 @@ export function CallSchedulerForm() {
         </div>
       )}
 
-      <div className="grid gap-10 lg:grid-cols-12">
-        <div className="space-y-7 lg:col-span-7">
+      <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="min-w-0 space-y-7 lg:col-span-7">
           <fieldset>
             <legend className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-emerald-brand">
               <Video className="h-4 w-4" aria-hidden="true" />
@@ -316,7 +316,7 @@ export function CallSchedulerForm() {
                     aria-pressed={active}
                     onClick={() => setSelectedDate(d.iso)}
                     className={cn(
-                      "rounded-xl border p-3 text-left transition-colors",
+                      "rounded-xl border p-3 text-left transition-colors last:col-span-2 sm:last:col-span-1",
                       active
                         ? "border-emerald-brand bg-emerald-brand text-white"
                         : "border-line bg-surface text-slate-ink hover:border-emerald-brand/50"
@@ -375,7 +375,7 @@ export function CallSchedulerForm() {
           </div>
         </div>
 
-        <div className="space-y-4 border-t border-line pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+        <div className="min-w-0 space-y-4 border-t border-line pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-emerald-brand">
             4. Your Details
           </p>

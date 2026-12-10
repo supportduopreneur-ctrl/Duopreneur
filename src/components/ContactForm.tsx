@@ -334,7 +334,7 @@ export function ContactForm() {
           />
         </div>
 
-        <div className="flex flex-col gap-1.5 sm:col-span-2">
+        <div className="flex min-w-0 flex-col gap-1.5 sm:col-span-2">
           <label
             htmlFor="contact-serviceRequired"
             className="text-sm font-semibold text-slate-ink"
@@ -378,7 +378,7 @@ export function ContactForm() {
           )}
         </div>
 
-        <div className="flex flex-col gap-1.5">
+        <div className="flex min-w-0 flex-col gap-1.5">
           <label
             htmlFor="contact-estimatedBudget"
             className="text-sm font-semibold text-slate-ink"
@@ -422,7 +422,7 @@ export function ContactForm() {
           )}
         </div>
 
-        <div className="flex flex-col gap-1.5">
+        <div className="flex min-w-0 flex-col gap-1.5">
           <label
             htmlFor="contact-projectTimeline"
             className="text-sm font-semibold text-slate-ink"

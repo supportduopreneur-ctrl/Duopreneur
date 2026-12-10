@@ -47,7 +47,22 @@ body {
   color: var(--ink-slate);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+:where(a, code) {
+  overflow-wrap: anywhere;
 }
 
 ::selection {
@@ -118,7 +133,8 @@ body {
 }
 
 .marquee-wrapper {
-  overflow: hidden;
+  max-inline-size: 100%;
+  overflow: clip;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8% 92%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0%, #000 8% 92%, transparent 100%);
 }
@@ -163,6 +179,8 @@ body {
 /* Accessible visually-hidden utility */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
+  inset-block-start: 0;
+  inset-inline-start: 0;
   clip-path: inset(50%) !important;
   overflow: hidden !important;
   width: 1px !important;
@@ -171,6 +189,10 @@ body {
   padding: 0 !important;
   border: 0 !important;
   white-space: nowrap !important;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) > * {
+  max-inline-size: 1px !important;
 }
 
 /* Native <details> accordion animation */
@@ -206,6 +228,9 @@ details.faq-item summary::-webkit-details-marker {
   font: inherit;
   font-size: max(1rem, 1em);
   min-height: 48px;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 @media (pointer: coarse) {

@@ -43,11 +43,11 @@ export default function ContactPage() {
       <section className="bg-surface py-16 text-slate-ink sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-8">
+            <div className="min-w-0 lg:col-span-8">
               <ContactForm />
             </div>
 
-            <aside id="direct-channels" className="space-y-6 lg:col-span-4">
+            <aside id="direct-channels" className="min-w-0 space-y-6 lg:col-span-4">
               <div className="rounded-2xl border border-emerald-brand/30 bg-elevated p-6">
                 <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-emerald-deep">
                   Live Consultation

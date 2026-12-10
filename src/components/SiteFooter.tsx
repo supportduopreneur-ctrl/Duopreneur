@@ -16,16 +16,16 @@ export function SiteFooter() {
   const isExternalWhatsApp = whatsAppHref.startsWith("https://");
 
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-surface text-slate-ink">
+    <footer className="relative overflow-x-clip border-t border-line bg-surface text-slate-ink">
       <div
         aria-hidden="true"
         className="h-1 w-full bg-gradient-to-r from-[#2B3E47] via-[#0D8F76] to-[#2B59FF]"
       />
 
-      <div className="mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
+      <div className="mx-auto max-w-7xl px-4 pb-10 pt-12 sm:px-6 sm:pt-16 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-10 lg:grid-cols-12">
           {/* Column 1: Brand */}
-          <div className="lg:col-span-4">
+          <div className="min-w-0 lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-3">
               <BrandMark />
               <div>
@@ -247,9 +247,9 @@ export function SiteFooter() {
         {/* Subtle Architectural Baseline */}
         <div
           aria-hidden="true"
-          className="mt-12 select-none border-t border-line pt-6"
+          className="mt-10 select-none overflow-hidden border-t border-line pt-6 sm:mt-12"
         >
-          <p className="font-display text-[clamp(2.5rem,9vw,6.5rem)] font-bold leading-none tracking-tighter text-slate-ink/[0.05]">
+          <p className="font-display text-[clamp(2rem,10vw,6.5rem)] font-bold leading-none tracking-tighter text-slate-ink/[0.05]">
             DUOPRENEUR
           </p>
         </div>

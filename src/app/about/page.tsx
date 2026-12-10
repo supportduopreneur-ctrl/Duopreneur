@@ -58,7 +58,7 @@ export default function AboutPage() {
       <section className="bg-surface py-16 text-slate-ink sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-emerald-brand">
                 Why We Started
               </p>

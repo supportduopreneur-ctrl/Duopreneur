@@ -29,14 +29,14 @@ export function ProjectWalkthroughPlayer({
   if (project.videoUrl) {
     return (
       <div className="overflow-hidden rounded-xl border border-line bg-white">
-        <div className="flex items-center justify-between border-b border-line bg-surface px-4 py-2.5">
-          <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-deep">
-            <Film className="h-3.5 w-3.5" aria-hidden="true" />
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface px-3.5 py-2.5 sm:px-4">
+          <span className="inline-flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-deep sm:text-[11px]">
+            <Film className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             {project.isDemoSample
               ? "Project Screen Recording"
               : "Live Project Screen Recording"}
           </span>
-          <span className="font-mono text-[11px] text-muted">
+          <span className="font-mono text-[10px] text-muted sm:text-[11px]">
             {project.category}
           </span>
         </div>
@@ -101,7 +101,7 @@ export function ProjectWalkthroughPlayer({
           </span>
         </div>
 
-        <div className="mt-3 grid grid-cols-3 gap-2">
+        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
           {activeFrame.metricsRow.map((m) => (
             <div
               key={m.label}
