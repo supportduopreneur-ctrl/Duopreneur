@@ -22,7 +22,9 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { FinalCtaSection } from "@/components/FinalCtaSection";
 
 export const metadata: Metadata = {
-  title: `${brandConfig.name} — ${brandConfig.tagline}`,
+  title: {
+    absolute: `${brandConfig.name} — ${brandConfig.tagline}`,
+  },
   description:
     "We design, develop, and deliver custom websites, web applications, mobile apps, e-commerce platforms, SaaS products, and AI solutions.",
   alternates: { canonical: "/" },
